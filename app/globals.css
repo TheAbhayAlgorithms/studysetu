@@ -67,11 +67,6 @@ html.dark h4 {
   color: #F5EFEA;
 }
 
-html.dark #class-10 [role="tab"][aria-selected="true"] {
-  background-color: #FBF7F4;
-  color: #25211E;
-}
-
 html.dark .bg-orange,
 html.dark .bg-orange *,
 html.dark .btn-primary,

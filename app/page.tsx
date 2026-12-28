@@ -217,21 +217,19 @@ export default function HomePage() {
           />
         </section>
 
-        {/* Class 10 Section (Teal block with orange "Sessions coming soon" badge) */}
-        <section
-          id="class-10"
-          className="mt-14 bg-teal text-white rounded-[24px] p-6 md:p-8"
-          aria-labelledby="class-10-heading"
-        >
-          <div className="mb-6">
-            <span className="inline-block bg-orange text-ink text-xs font-bold px-3.5 py-1 rounded-full mb-2">
-              Sessions coming soon
-            </span>
-            <h2 id="class-10-heading" className="text-4xl text-white mb-1">
-              Class 10
-            </h2>
-            <p className="text-white/90 max-w-xl m-0">
-              Class 10 sessions are on the way. Notes, practice papers, and official CBSE sample papers are listed below.
+        {/* Class 10 Section (same background as Class 9, with "Sessions coming soon" badge) */}
+        <section id="class-10" className="mt-14" aria-labelledby="class-10-heading">
+          <div className="mb-5">
+            <div className="flex flex-wrap items-center gap-3 mb-1">
+              <h2 id="class-10-heading" className="text-4xl m-0">
+                Class 10
+              </h2>
+              <span className="inline-block bg-orange text-ink text-xs font-bold px-3.5 py-1 rounded-full">
+                Sessions coming soon
+              </span>
+            </div>
+            <p className="text-[#5A534D] max-w-xl m-0">
+              Class 10 sessions are on the way. NCERT Mathematics chapters, notes, practice papers, and official CBSE sample papers are listed below.
             </p>
           </div>
 

@@ -150,12 +150,8 @@ export default function ResourceTabs({
           onClick={() => (isClass9 ? setC9Tab("ncert") : setC10Tab("ncert"))}
           className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-bold text-sm cursor-pointer transition-colors ${
             activeTab === "ncert"
-              ? isClass9
-                ? "bg-teal text-white"
-                : "bg-white text-ink"
-              : isClass9
-              ? "bg-card-grey text-ink hover:bg-[#E4DFDA]"
-              : "bg-white/15 text-white hover:bg-white/25"
+              ? "bg-teal text-white"
+              : "bg-card-grey text-ink hover:bg-[#E4DFDA]"
           }`}
         >
           {activeTab === "ncert" && <span aria-hidden="true">&#10003;</span>}
@@ -169,12 +165,8 @@ export default function ResourceTabs({
           onClick={() => (isClass9 ? setC9Tab("notes") : setC10Tab("notes"))}
           className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-bold text-sm cursor-pointer transition-colors ${
             activeTab === "notes"
-              ? isClass9
-                ? "bg-teal text-white"
-                : "bg-white text-ink"
-              : isClass9
-              ? "bg-card-grey text-ink hover:bg-[#E4DFDA]"
-              : "bg-white/15 text-white hover:bg-white/25"
+              ? "bg-teal text-white"
+              : "bg-card-grey text-ink hover:bg-[#E4DFDA]"
           }`}
         >
           {activeTab === "notes" && <span aria-hidden="true">&#10003;</span>}
@@ -188,12 +180,8 @@ export default function ResourceTabs({
           onClick={() => (isClass9 ? setC9Tab("papers") : setC10Tab("papers"))}
           className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-bold text-sm cursor-pointer transition-colors ${
             activeTab === "papers"
-              ? isClass9
-                ? "bg-teal text-white"
-                : "bg-white text-ink"
-              : isClass9
-              ? "bg-card-grey text-ink hover:bg-[#E4DFDA]"
-              : "bg-white/15 text-white hover:bg-white/25"
+              ? "bg-teal text-white"
+              : "bg-card-grey text-ink hover:bg-[#E4DFDA]"
           }`}
         >
           {activeTab === "papers" && <span aria-hidden="true">&#10003;</span>}
@@ -227,7 +215,7 @@ export default function ResourceTabs({
                 })}
               </div>
             ) : (
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-bold text-sm bg-white/15 text-white">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-bold text-sm bg-card-grey text-ink">
                 Mathematics (14 Chapters)
               </span>
             )}
@@ -236,9 +224,7 @@ export default function ResourceTabs({
               href={isClass9 ? officialBookPage : officialClass10BookPage}
               target="_blank"
               rel="noopener"
-              className={`font-bold underline underline-offset-4 text-sm ${
-                isClass9 ? "text-deep-teal" : "text-white"
-              }`}
+              className="text-deep-teal font-bold underline underline-offset-4 text-sm"
             >
               Official NCERT Book Page &rarr;
             </a>
@@ -279,14 +265,14 @@ export default function ResourceTabs({
                 })),
               ]}
               onChange={setNoteChapterFilter}
-              labelClassName={`text-sm font-bold ${isClass9 ? "text-[#5A534D]" : "text-white"}`}
+              labelClassName="text-sm font-bold text-[#5A534D]"
               triggerClassName="!min-h-[44px] !text-sm border border-[#E2DBD4]"
             />
 
             <div className="flex flex-col gap-1.5 min-w-0">
               <label
                 htmlFor={`${classLevel}-notes-search`}
-                className={`text-sm font-bold ${isClass9 ? "text-[#5A534D]" : "text-white"}`}
+                className="text-sm font-bold text-[#5A534D]"
               >
                 Search notes
               </label>
@@ -357,12 +343,12 @@ export default function ResourceTabs({
               <strong>School &amp; Practice Papers:</strong> Class 9 has no board exam, so these are school or practice papers added by the teacher.
             </div>
           ) : (
-            <div className="bg-white/15 border border-white/30 rounded-[24px] p-5 mb-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="bg-card-grey border border-[#E2DBD4] rounded-[24px] p-5 mb-5 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h3 className="text-2xl text-white mb-1">
+                <h3 className="text-2xl text-ink mb-1">
                   Class 10 Official Sample Papers (2026–27)
                 </h3>
-                <p className="text-sm text-white/90 m-0">
+                <p className="text-sm text-[#5A534D] m-0">
                   Open official CBSE Academic sample question papers and marking schemes.
                 </p>
               </div>
@@ -384,12 +370,8 @@ export default function ResourceTabs({
                 onClick={() => setPaperYearFilter("all")}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-bold text-sm cursor-pointer ${
                   paperYearFilter === "all"
-                    ? isClass9
-                      ? "bg-teal text-white"
-                      : "bg-white text-ink"
-                    : isClass9
-                    ? "bg-card-grey text-ink"
-                    : "bg-white/15 text-white"
+                    ? "bg-teal text-white"
+                    : "bg-card-grey text-ink"
                 }`}
               >
                 {paperYearFilter === "all" && <span aria-hidden="true">&#10003;</span>}
@@ -402,12 +384,8 @@ export default function ResourceTabs({
                   onClick={() => setPaperYearFilter(yr)}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-bold text-sm cursor-pointer ${
                     paperYearFilter === yr
-                      ? isClass9
-                        ? "bg-teal text-white"
-                        : "bg-white text-ink"
-                      : isClass9
-                      ? "bg-card-grey text-ink"
-                      : "bg-white/15 text-white"
+                      ? "bg-teal text-white"
+                      : "bg-card-grey text-ink"
                   }`}
                 >
                   {paperYearFilter === yr && <span aria-hidden="true">&#10003;</span>}
@@ -420,7 +398,7 @@ export default function ResourceTabs({
           <div className="mb-5 max-w-md">
             <label
               htmlFor={`${classLevel}-papers-search`}
-              className={`block text-sm font-bold mb-1 ${isClass9 ? "text-[#5A534D]" : "text-white"}`}
+              className="block text-sm font-bold mb-1 text-[#5A534D]"
             >
               Search papers
             </label>
