@@ -14,6 +14,7 @@ import {
   links as ownerLinks,
   notes,
   officialBookPage,
+  officialClass10BookPage,
   papers,
   videos,
   type Link as LinkItem,
@@ -31,6 +32,12 @@ export default function HomePage() {
       title: "NCERT Textbooks (Class IX Maths)",
       description: "Official NCERT textbook portal for Ganita Manjari.",
       url: officialBookPage,
+      category: "Official NCERT",
+    },
+    {
+      title: "NCERT Textbooks (Class X Maths)",
+      description: "Official NCERT textbook portal for Class 10 Mathematics.",
+      url: officialClass10BookPage,
       category: "Official NCERT",
     },
     {
