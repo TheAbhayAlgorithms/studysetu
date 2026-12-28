@@ -20,11 +20,6 @@ import {
 } from "@/content/data";
 
 export default function HomePage() {
-  const class10ChapterNames = chapters
-    .filter((c) => c.class === "X")
-    .map((c) => c.title)
-    .join(", ");
-
   const builtInLinks: LinkItem[] = [
     {
       title: "NCERT Textbooks (Class IX Maths)",
@@ -34,7 +29,7 @@ export default function HomePage() {
     },
     {
       title: "NCERT Textbooks (Class X Maths)",
-      description: `Official NCERT Class X Mathematics chapters: ${class10ChapterNames}.`,
+      description: "Official NCERT textbook portal for Class X Mathematics.",
       url: officialClass10BookPage,
       category: "Official NCERT",
     },
