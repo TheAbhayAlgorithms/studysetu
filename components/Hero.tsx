@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TypewriterHeading from "./TypewriterHeading";
 
 interface HeroProps {
   latestVideoTitle?: string;
@@ -10,35 +11,14 @@ export default function Hero({ latestVideoTitle }: HeroProps) {
       <div className="grid grid-cols-1 md:grid-cols-[1.05fr_0.95fr] gap-8 items-center">
         {/* Left Column */}
         <div className="min-w-0">
-          <h1 className="text-[2.05rem] sm:text-5xl md:text-[3.4rem] mb-4">
-            Keep your studies{" "}
-            <br className="sm:hidden" />
-            <span className="relative inline-block whitespace-nowrap">
-              on track
-              <svg
-                className="absolute -left-1 -bottom-1.5 w-[calc(100%+8px)] h-4"
-                viewBox="0 0 210 18"
-                fill="none"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path
-                  className="stroke-draw"
-                  d="M3 12C48 4 132 3 207 10"
-                  stroke="#FF9D02"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
-          </h1>
+          <TypewriterHeading />
 
           <p className="text-lg text-[#5A534D] mb-6 max-w-md">
             Notes, papers and videos for Class 9 and 10.
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5">
-            <Link href="#class-9" className="btn-primary">
+            <Link href="#class-9" className="btn-primary btn-highlight">
               Start with Class 9
             </Link>
             <Link href="#c9-papers" className="btn-secondary">
