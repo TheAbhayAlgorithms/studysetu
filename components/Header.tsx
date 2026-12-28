@@ -43,11 +43,11 @@ export default function Header() {
         <Link href="/" className="inline-flex items-center gap-2.5 text-ink no-underline">
           <span className="w-10 h-10 rounded-full overflow-hidden shrink-0 inline-flex items-center justify-center">
             <Image
-              src={withBasePath("/images/logo.jpg")}
+              src={withBasePath("/images/logo.png")}
               alt="Study Setu logo"
               width={40}
               height={40}
-              className="w-full h-full object-cover scale-[1.08]"
+              className="w-full h-full object-contain"
               priority
             />
           </span>
