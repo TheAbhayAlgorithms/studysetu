@@ -163,117 +163,149 @@ export default function Hero({ latestVideoTitle }: HeroProps) {
                 />
               </svg>
 
-              {/* Student with books illustration */}
-              <svg className="relative z-10 w-[240px] h-auto" viewBox="0 0 280 280" fill="none">
+              {/* Graduation-cap student with crossed arms (themed in Cream, Teal, Orange & Ink) */}
+              <svg className="relative z-10 w-[265px] h-auto" viewBox="0 0 280 265" fill="none">
+                {/* Soft cream/teal organic halo behind student */}
+                <ellipse cx="140" cy="158" rx="92" ry="74" fill="#FBF7F4" opacity="0.14" />
+
+                {/* 4-point sparkles & plus */}
                 <path
-                  d="M68 270C72 214 102 192 140 192C178 192 208 214 212 270H68Z"
+                  className="spark-twinkle"
+                  d="M44 176L48 168L52 176L60 180L52 184L48 192L44 184L36 180Z"
+                  fill="#FF9D02"
+                  stroke="#25211E"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+                <path
+                  className="spark-twinkle spark-delay-1"
+                  d="M228 112L231 105L234 112L241 115L234 118L231 125L228 118L221 115Z"
+                  fill="#FBF7F4"
+                  stroke="#25211E"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+                <path
+                  className="spark-twinkle spark-delay-2"
+                  d="M58 128V140M52 134H64"
+                  stroke="#FF9D02"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                />
+
+                {/* Graduation Cap */}
+                <path
+                  d="M84 64L154 44L204 72L134 92L84 64Z"
                   fill="#FBF7F4"
                   stroke="#25211E"
                   strokeWidth="3"
                   strokeLinejoin="round"
                 />
                 <path
-                  d="M118 194C126 206 154 206 162 194"
-                  stroke="#25211E"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
-                />
-                <rect
-                  x="128"
-                  y="166"
-                  width="24"
-                  height="28"
-                  rx="10"
-                  fill="#E8B89A"
-                  stroke="#25211E"
-                  strokeWidth="2.8"
-                />
-                <circle
-                  cx="140"
-                  cy="126"
-                  r="46"
-                  fill="#E8B89A"
+                  d="M110 82V104C125 97 155 97 170 104V82"
+                  fill="#FBF7F4"
                   stroke="#25211E"
                   strokeWidth="3"
+                  strokeLinejoin="round"
                 />
+                {/* Tassel */}
                 <path
-                  d="M94 122C94 92 114 72 140 72C166 72 186 92 186 122C180 104 164 96 140 96C116 96 100 104 94 122Z"
-                  fill="#25211E"
-                />
-                <circle cx="140" cy="68" r="16" fill="#25211E" />
-                <circle cx="124" cy="128" r="4" fill="#25211E" />
-                <circle cx="156" cy="128" r="4" fill="#25211E" />
-                <path
-                  d="M128 145C135 152 145 152 152 145"
-                  stroke="#25211E"
-                  strokeWidth="2.8"
+                  d="M104 75L92 126"
+                  stroke="#FF9D02"
+                  strokeWidth="2.6"
                   strokeLinecap="round"
                 />
-                <circle cx="114" cy="138" r="5" fill="#FF9D02" opacity="0.45" />
-                <circle cx="166" cy="138" r="5" fill="#FF9D02" opacity="0.45" />
-                <rect
-                  x="82"
-                  y="218"
-                  width="116"
-                  height="24"
-                  rx="6"
+                <path
+                  d="M88 126H96L98 139C94 142 90 142 86 139L88 126Z"
                   fill="#FF9D02"
                   stroke="#25211E"
-                  strokeWidth="2.8"
+                  strokeWidth="2.4"
+                  strokeLinejoin="round"
                 />
-                <line
-                  x1="96"
-                  y1="230"
-                  x2="184"
-                  y2="230"
+
+                {/* Head & Hair */}
+                <path
+                  d="M114 106C114 96 124 91 140 91C156 91 166 96 166 106C161 101 153 102 148 106C143 100 133 100 128 106C123 102 118 103 114 106Z"
+                  fill="#25211E"
+                />
+                {/* Ears */}
+                <circle cx="111" cy="119" r="5.5" fill="#FBF7F4" stroke="#25211E" strokeWidth="2.8" />
+                <circle cx="169" cy="119" r="5.5" fill="#FBF7F4" stroke="#25211E" strokeWidth="2.8" />
+                {/* Face */}
+                <path
+                  d="M114 108C114 134 125 147 140 147C155 147 166 134 166 108"
+                  fill="#FBF7F4"
                   stroke="#25211E"
-                  strokeWidth="2"
+                  strokeWidth="3"
                   strokeLinecap="round"
                 />
-                <rect
-                  x="90"
-                  y="194"
-                  width="102"
-                  height="24"
-                  rx="6"
-                  fill="#2B7E76"
+                {/* Eyes, Nose & Smile */}
+                <circle cx="131" cy="119" r="2.6" fill="#25211E" />
+                <circle cx="151" cy="119" r="2.6" fill="#25211E" />
+                <path
+                  d="M142 118V127H138"
                   stroke="#25211E"
-                  strokeWidth="2.8"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
-                <line
-                  x1="104"
-                  y1="206"
-                  x2="176"
-                  y2="206"
+                <path
+                  d="M132 133C136 137 142 137 145 133"
+                  stroke="#25211E"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+
+                {/* Neck */}
+                <path
+                  d="M127 145V164H153V145"
+                  fill="#FBF7F4"
+                  stroke="#25211E"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+
+                {/* Orange T-shirt (Study Setu theme, no blue) */}
+                <path
+                  d="M66 226C69 178 97 159 140 159C183 159 211 178 214 226H66Z"
+                  fill="#FF9D02"
+                  stroke="#25211E"
+                  strokeWidth="3"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M124 161C131 171 149 171 156 161"
                   stroke="#FBF7F4"
-                  strokeWidth="2"
+                  strokeWidth="2.6"
                   strokeLinecap="round"
                 />
-                <rect
-                  x="98"
-                  y="172"
-                  width="88"
-                  height="22"
-                  rx="6"
-                  fill="#EFEFEF"
+
+                {/* Crossed Arms */}
+                <path
+                  d="M68 218C68 202 82 195 104 195H174C198 195 212 204 212 222C212 238 194 248 164 248H106C80 248 68 238 68 218Z"
+                  fill="#FBF7F4"
+                  stroke="#25211E"
+                  strokeWidth="3"
+                  strokeLinejoin="round"
+                />
+                {/* Top crossed forearm & fingers */}
+                <path
+                  d="M84 205C94 196 112 198 128 206L182 226"
                   stroke="#25211E"
                   strokeWidth="2.8"
+                  strokeLinecap="round"
                 />
-                <circle
-                  cx="88"
-                  cy="216"
-                  r="10"
-                  fill="#E8B89A"
+                <path
+                  d="M92 234L172 204C190 198 206 206 206 220"
                   stroke="#25211E"
-                  strokeWidth="2.6"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
                 />
-                <circle
-                  cx="192"
-                  cy="216"
-                  r="10"
-                  fill="#E8B89A"
+                <path
+                  d="M82 203H96M80 210H94"
                   stroke="#25211E"
-                  strokeWidth="2.6"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
                 />
               </svg>
             </div>
