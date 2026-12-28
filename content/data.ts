@@ -53,7 +53,7 @@ export interface Link {
 // 1. YOUR YOUTUBE CHANNEL LINK
 // Example: "https://www.youtube.com/@StudySetuOfficial"
 // ------------------------------------------------------------
-export const channelUrl: string = "[YOUR CHANNEL LINK]";
+export const channelUrl: string = "https://www.youtube.com/@StudySetuClass9-10";
 
 // ------------------------------------------------------------
 // 2. OFFICIAL PORTAL URLS
