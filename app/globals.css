@@ -70,20 +70,38 @@ h4 {
   border-bottom-width: 2px;
 }
 
-/* Highlighted hero CTA button */
+/* Highlighted hero CTA button: clean diagonal shine sweep (no outer ring) */
 .btn-highlight {
   position: relative;
-  box-shadow: 0 0 0 4px rgba(255, 157, 2, 0.3);
-  animation: ctaPulse 2.2s ease-in-out infinite;
+  overflow: hidden;
 }
 
-@keyframes ctaPulse {
+.btn-highlight::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -60%;
+  width: 45%;
+  height: 140%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(0);
+  animation: ctaShine 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ctaShine {
   0%,
-  100% {
-    box-shadow: 0 0 0 4px rgba(255, 157, 2, 0.28);
+  55% {
+    left: -60%;
   }
-  50% {
-    box-shadow: 0 0 0 9px rgba(255, 157, 2, 0.08);
+  85%,
+  100% {
+    left: 130%;
   }
 }
 
@@ -199,7 +217,8 @@ h4 {
   .stroke-draw,
   .stroke-draw-loop,
   .spark-twinkle,
-  .btn-highlight {
+  .btn-highlight,
+  .btn-highlight::after {
     animation: none !important;
     stroke-dashoffset: 0 !important;
   }

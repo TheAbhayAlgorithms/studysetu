@@ -18,8 +18,14 @@ export default function Hero({ latestVideoTitle }: HeroProps) {
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5">
-            <Link href="#class-9" className="btn-primary btn-highlight">
-              Start with Class 9
+            <Link href="#class-9" className="btn-primary btn-highlight group">
+              <span>Start with Class 9</span>
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+              >
+                &rarr;
+              </span>
             </Link>
             <Link href="#c9-papers" className="btn-secondary">
               Question papers
