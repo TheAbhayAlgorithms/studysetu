@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { Andika, Patrick_Hand } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const patrickHand = Patrick_Hand({
-  weight: "400",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  weight: ["700", "800"],
   subsets: ["latin"],
   variable: "--font-heading",
   display: "swap",
 });
 
-const andika = Andika({
-  weight: ["400", "700"],
+const inter = Inter({
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
@@ -40,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${patrickHand.variable} ${andika.variable}`}>
+    <html lang="en" className={`${plusJakartaSans.variable} ${inter.variable}`}>
       <body className="bg-cream text-ink antialiased">{children}</body>
     </html>
   );
