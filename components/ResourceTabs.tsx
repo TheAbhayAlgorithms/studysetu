@@ -11,6 +11,7 @@ import {
 import ChapterCard from "./ChapterCard";
 import EmptyState from "./EmptyState";
 import type { BookOption } from "./FinderBar";
+import ThemedSelect from "./ThemedSelect";
 
 interface ResourceTabsProps {
   classLevel: "IX" | "X";
@@ -265,30 +266,24 @@ export default function ResourceTabs({
       {/* Notes Panel */}
       {activeTab === "notes" && (
         <div id={isClass9 ? "c9-notes" : "c10-notes"} role="tabpanel">
-          <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-4 mb-5">
-            <div className="flex flex-col gap-1 min-w-0">
-              <label
-                htmlFor={`${classLevel}-notes-chapter`}
-                className={`text-sm font-bold ${isClass9 ? "text-[#5A534D]" : "text-white"}`}
-              >
-                Chapter
-              </label>
-              <select
-                id={`${classLevel}-notes-chapter`}
-                value={noteChapterFilter}
-                onChange={(e) => setNoteChapterFilter(e.target.value)}
-                className="w-full min-h-[44px] px-3 py-2 rounded-[14px] bg-white text-ink border border-[#E2DBD4] font-bold text-sm"
-              >
-                <option value="all">All Chapters</option>
-                {noteChapters.map((num) => (
-                  <option key={num} value={String(num)}>
-                    Chapter {num}
-                  </option>
-                ))}
-              </select>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-4 mb-5 items-end">
+            <ThemedSelect
+              id={`${classLevel}-notes-chapter`}
+              label="Chapter"
+              value={noteChapterFilter}
+              options={[
+                { value: "all", label: "All Chapters" },
+                ...noteChapters.map((num) => ({
+                  value: String(num),
+                  label: `Chapter ${num}`,
+                })),
+              ]}
+              onChange={setNoteChapterFilter}
+              labelClassName={`text-sm font-bold ${isClass9 ? "text-[#5A534D]" : "text-white"}`}
+              triggerClassName="!min-h-[44px] !text-sm border border-[#E2DBD4]"
+            />
 
-            <div className="flex flex-col gap-1 min-w-0">
+            <div className="flex flex-col gap-1.5 min-w-0">
               <label
                 htmlFor={`${classLevel}-notes-search`}
                 className={`text-sm font-bold ${isClass9 ? "text-[#5A534D]" : "text-white"}`}
