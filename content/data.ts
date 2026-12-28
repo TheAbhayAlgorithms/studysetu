@@ -11,7 +11,7 @@ export type ClassLevel = "IX" | "X";
 export interface Chapter {
   class: ClassLevel;
   subject: "Mathematics";
-  book: "Ganita Manjari Part I" | "Ganita Manjari Part II";
+  book: "Ganita Manjari Part I" | "Ganita Manjari Part II" | "Mathematics";
   number: number;
   title: string;
   pdfUrl: string;
@@ -59,6 +59,7 @@ export const channelUrl: string = "[YOUR CHANNEL LINK]";
 // 2. OFFICIAL PORTAL URLS
 // ------------------------------------------------------------
 export const officialBookPage = "https://ncert.nic.in/textbook.php?iemh1=2-8";
+export const officialClass10BookPage = "https://ncert.nic.in/textbook.php?jemh1=0-14";
 export const cbseAcademicUrl = "https://cbseacademic.nic.in/";
 export const cbseSamplePapers2026 = "https://cbseacademic.nic.in/SQP_CLASSX_2026-27.html";
 
@@ -187,6 +188,119 @@ export const chapters: Chapter[] = [
     number: 14,
     title: "Math of Space: Surface Area and Volume",
     pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh206.pdf",
+  },
+  // Class 10 Mathematics (Chapters 1–14)
+  {
+    class: "X",
+    subject: "Mathematics",
+    book: "Mathematics",
+    number: 1,
+    title: "Real Numbers",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh101.pdf",
+  },
+  {
+    class: "X",
+    subject: "Mathematics",
+    book: "Mathematics",
+    number: 2,
+    title: "Polynomials",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh102.pdf",
+  },
+  {
+    class: "X",
+    subject: "Mathematics",
+    book: "Mathematics",
+    number: 3,
+    title: "Pair of Linear Equations in Two Variables",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh103.pdf",
+  },
+  {
+    class: "X",
+    subject: "Mathematics",
+    book: "Mathematics",
+    number: 4,
+    title: "Quadratic Equations",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh104.pdf",
+  },
+  {
+    class: "X",
+    subject: "Mathematics",
+    book: "Mathematics",
+    number: 5,
+    title: "Arithmetic Progressions",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh105.pdf",
+  },
+  {
+    class: "X",
+    subject: "Mathematics",
+    book: "Mathematics",
+    number: 6,
+    title: "Triangles",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh106.pdf",
+  },
+  {
+    class: "X",
+    subject: "Mathematics",
+    book: "Mathematics",
+    number: 7,
+    title: "Coordinate Geometry",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh107.pdf",
+  },
+  {
+    class: "X",
+    subject: "Mathematics",
+    book: "Mathematics",
+    number: 8,
+    title: "Introduction to Trigonometry",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh108.pdf",
+  },
+  {
+    class: "X",
+    subject: "Mathematics",
+    book: "Mathematics",
+    number: 9,
+    title: "Some Applications of Trigonometry",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh109.pdf",
+  },
+  {
+    class: "X",
+    subject: "Mathematics",
+    book: "Mathematics",
+    number: 10,
+    title: "Circles",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh110.pdf",
+  },
+  {
+    class: "X",
+    subject: "Mathematics",
+    book: "Mathematics",
+    number: 11,
+    title: "Areas Related to Circles",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh111.pdf",
+  },
+  {
+    class: "X",
+    subject: "Mathematics",
+    book: "Mathematics",
+    number: 12,
+    title: "Surface Areas and Volumes",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh112.pdf",
+  },
+  {
+    class: "X",
+    subject: "Mathematics",
+    book: "Mathematics",
+    number: 13,
+    title: "Statistics",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh113.pdf",
+  },
+  {
+    class: "X",
+    subject: "Mathematics",
+    book: "Mathematics",
+    number: 14,
+    title: "Probability",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh114.pdf",
   },
 ];
 

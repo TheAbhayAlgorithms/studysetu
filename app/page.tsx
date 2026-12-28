@@ -197,7 +197,7 @@ export default function HomePage() {
 
           <ResourceTabs
             classLevel="IX"
-            chapters={chapters}
+            chapters={chapters.filter((c) => c.class === "IX")}
             notes={notes}
             papers={papers}
           />
@@ -221,12 +221,17 @@ export default function HomePage() {
             </p>
           </div>
 
-          <ResourceTabs classLevel="X" notes={notes} papers={papers} />
+          <ResourceTabs
+            classLevel="X"
+            chapters={chapters.filter((c) => c.class === "X")}
+            notes={notes}
+            papers={papers}
+          />
         </section>
 
         {/* Bento Strip (Student image + real fact orange tiles) */}
         <BentoStats
-          chapterCount={chapters.length}
+          chapterCount={chapters.filter((c) => c.class === "IX").length}
           classCount={2}
           videoCount={videos.length}
           noteCount={notes.length}

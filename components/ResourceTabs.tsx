@@ -5,6 +5,7 @@ import type { Chapter, Note, Paper } from "@/content/data";
 import {
   cbseSamplePapers2026,
   officialBookPage,
+  officialClass10BookPage,
   withBasePath,
 } from "@/content/data";
 import ChapterCard from "./ChapterCard";
@@ -32,7 +33,7 @@ export default function ResourceTabs({
   const isClass9 = classLevel === "IX";
 
   const [c9Tab, setC9Tab] = useState<"ncert" | "notes" | "papers">("ncert");
-  const [c10Tab, setC10Tab] = useState<"notes" | "papers">("notes");
+  const [c10Tab, setC10Tab] = useState<"ncert" | "notes" | "papers">("ncert");
   const [activeBook, setActiveBook] = useState<BookOption>("Ganita Manjari Part I");
 
   const [noteChapterFilter, setNoteChapterFilter] = useState<string>("all");
@@ -42,7 +43,14 @@ export default function ResourceTabs({
 
   // Sync with FinderBar events & hash jumps
   useEffect(() => {
-    if (!isClass9) return;
+    if (!isClass9) {
+      function onC10TabEvent(e: Event) {
+        const detail = (e as CustomEvent<{ tab?: "ncert" | "notes" | "papers" }>).detail;
+        if (detail?.tab) setC10Tab(detail.tab);
+      }
+      window.addEventListener("studysetu:c10tab", onC10TabEvent);
+      return () => window.removeEventListener("studysetu:c10tab", onC10TabEvent);
+    }
 
     function onBookEvent(e: Event) {
       const detail = (e as CustomEvent<{ book?: BookOption; tab?: "ncert" | "notes" | "papers" }>).detail;
@@ -79,12 +87,10 @@ export default function ResourceTabs({
 
   const noteChapters = useMemo(() => {
     const nums = new Set<number>();
-    if (isClass9) {
-      chapters.forEach((c) => nums.add(c.number));
-    }
+    chapters.forEach((c) => nums.add(c.number));
     classNotes.forEach((n) => nums.add(n.chapter));
     return Array.from(nums).sort((a, b) => a - b);
-  }, [isClass9, chapters, classNotes]);
+  }, [chapters, classNotes]);
 
   const paperYears = useMemo(() => {
     const yrs = new Set<string>();
@@ -95,8 +101,11 @@ export default function ResourceTabs({
   }, [classPapers]);
 
   const filteredChapters = useMemo(
-    () => chapters.filter((c) => c.book === activeBook),
-    [chapters, activeBook]
+    () =>
+      isClass9
+        ? chapters.filter((c) => c.class === "IX" && c.book === activeBook)
+        : chapters.filter((c) => c.class === "X"),
+    [isClass9, chapters, activeBook]
   );
 
   const filteredNotes = useMemo(() => {
@@ -133,22 +142,24 @@ export default function ResourceTabs({
     <div>
       {/* Pill Tabs (Selected = teal fill with tick) */}
       <div className="flex flex-wrap gap-2.5 mb-5" role="tablist" aria-label={`Class ${classLevel} resources`}>
-        {isClass9 && (
-          <button
-            type="button"
-            role="tab"
-            aria-selected={c9Tab === "ncert"}
-            onClick={() => setC9Tab("ncert")}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-bold text-sm cursor-pointer transition-colors ${
-              c9Tab === "ncert"
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "ncert"}
+          onClick={() => (isClass9 ? setC9Tab("ncert") : setC10Tab("ncert"))}
+          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-bold text-sm cursor-pointer transition-colors ${
+            activeTab === "ncert"
+              ? isClass9
                 ? "bg-teal text-white"
-                : "bg-card-grey text-ink hover:bg-[#E4DFDA]"
-            }`}
-          >
-            {c9Tab === "ncert" && <span aria-hidden="true">&#10003;</span>}
-            NCERT Book
-          </button>
-        )}
+                : "bg-white text-ink"
+              : isClass9
+              ? "bg-card-grey text-ink hover:bg-[#E4DFDA]"
+              : "bg-white/15 text-white hover:bg-white/25"
+          }`}
+        >
+          {activeTab === "ncert" && <span aria-hidden="true">&#10003;</span>}
+          NCERT Book
+        </button>
 
         <button
           type="button"
@@ -189,36 +200,44 @@ export default function ResourceTabs({
         </button>
       </div>
 
-      {/* NCERT Book Panel (Class 9 only) */}
-      {isClass9 && c9Tab === "ncert" && (
+      {/* NCERT Book Panel (Class 9 & Class 10) */}
+      {activeTab === "ncert" && (
         <div role="tabpanel">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Select Mathematics book part">
-              {(["Ganita Manjari Part I", "Ganita Manjari Part II"] as BookOption[]).map((book) => {
-                const selected = activeBook === book;
-                return (
-                  <button
-                    key={book}
-                    type="button"
-                    onClick={() => setActiveBook(book)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-bold text-sm cursor-pointer transition-colors ${
-                      selected
-                        ? "bg-teal text-white"
-                        : "bg-card-grey text-ink hover:bg-[#E4DFDA]"
-                    }`}
-                  >
-                    {selected && <span aria-hidden="true">&#10003;</span>}
-                    {book === "Ganita Manjari Part I" ? "Part I (Ch 1–8)" : "Part II (Ch 9–14)"}
-                  </button>
-                );
-              })}
-            </div>
+            {isClass9 ? (
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Select Mathematics book part">
+                {(["Ganita Manjari Part I", "Ganita Manjari Part II"] as BookOption[]).map((book) => {
+                  const selected = activeBook === book;
+                  return (
+                    <button
+                      key={book}
+                      type="button"
+                      onClick={() => setActiveBook(book)}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-bold text-sm cursor-pointer transition-colors ${
+                        selected
+                          ? "bg-teal text-white"
+                          : "bg-card-grey text-ink hover:bg-[#E4DFDA]"
+                      }`}
+                    >
+                      {selected && <span aria-hidden="true">&#10003;</span>}
+                      {book === "Ganita Manjari Part I" ? "Part I (Ch 1–8)" : "Part II (Ch 9–14)"}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-bold text-sm bg-white/15 text-white">
+                Mathematics (14 Chapters)
+              </span>
+            )}
 
             <a
-              href={officialBookPage}
+              href={isClass9 ? officialBookPage : officialClass10BookPage}
               target="_blank"
               rel="noopener"
-              className="text-deep-teal font-bold underline underline-offset-4 text-sm"
+              className={`font-bold underline underline-offset-4 text-sm ${
+                isClass9 ? "text-deep-teal" : "text-white"
+              }`}
             >
               Official NCERT Book Page &rarr;
             </a>
@@ -227,11 +246,15 @@ export default function ResourceTabs({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredChapters.map((ch) => (
               <ChapterCard
-                key={ch.number}
+                key={`${ch.class}-${ch.number}`}
                 chapter={ch}
                 onOpenNotes={(num) => {
                   setNoteChapterFilter(String(num));
-                  setC9Tab("notes");
+                  if (isClass9) {
+                    setC9Tab("notes");
+                  } else {
+                    setC10Tab("notes");
+                  }
                 }}
               />
             ))}

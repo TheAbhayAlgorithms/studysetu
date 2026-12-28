@@ -2,11 +2,16 @@
 
 import { useEffect, useState } from "react";
 
-export type BookOption = "Ganita Manjari Part I" | "Ganita Manjari Part II";
+export type BookOption =
+  | "Ganita Manjari Part I"
+  | "Ganita Manjari Part II"
+  | "Mathematics";
 
 export default function FinderBar() {
   const [selectedClass, setSelectedClass] = useState<"IX" | "X">("IX");
-  const [selectedBook, setSelectedBook] = useState<BookOption>("Ganita Manjari Part I");
+  const [selectedBook, setSelectedBook] = useState<BookOption>(
+    "Ganita Manjari Part I"
+  );
 
   // Read URL hash ONLY on client after mount to avoid hydration errors
   useEffect(() => {
@@ -17,9 +22,13 @@ export default function FinderBar() {
     const book = params.get("book");
     if (cls === "X") {
       setSelectedClass("X");
+      setSelectedBook("Mathematics");
     } else if (cls === "IX") {
       setSelectedClass("IX");
-      if (book === "Ganita Manjari Part II" || book === "Ganita Manjari Part I") {
+      if (
+        book === "Ganita Manjari Part II" ||
+        book === "Ganita Manjari Part I"
+      ) {
         setSelectedBook(book);
         window.dispatchEvent(
           new CustomEvent("studysetu:book", { detail: { book } })
@@ -31,20 +40,27 @@ export default function FinderBar() {
   function writeHash(cls: "IX" | "X", book: BookOption) {
     const params = new URLSearchParams();
     params.set("class", cls);
-    params.set("subject", cls === "X" ? "Coming soon" : "Mathematics");
-    params.set("book", cls === "X" ? "Coming soon" : book);
+    params.set("subject", "Mathematics");
+    params.set("book", cls === "X" ? "Mathematics" : book);
     window.history.replaceState(null, "", `#${params.toString()}`);
   }
 
   function handleClassChange(cls: "IX" | "X") {
     setSelectedClass(cls);
-    writeHash(cls, selectedBook);
+    const nextBook: BookOption =
+      cls === "X" ? "Mathematics" : "Ganita Manjari Part I";
+    setSelectedBook(nextBook);
+    writeHash(cls, nextBook);
   }
 
   function handleBookChange(book: BookOption) {
     setSelectedBook(book);
-    writeHash("IX", book);
-    window.dispatchEvent(new CustomEvent("studysetu:book", { detail: { book } }));
+    writeHash(selectedClass, book);
+    if (selectedClass === "IX") {
+      window.dispatchEvent(
+        new CustomEvent("studysetu:book", { detail: { book } })
+      );
+    }
   }
 
   function handleSubmit(e: React.FormEvent) {
@@ -52,13 +68,18 @@ export default function FinderBar() {
     writeHash(selectedClass, selectedBook);
 
     if (selectedClass === "X") {
+      window.dispatchEvent(
+        new CustomEvent("studysetu:c10tab", { detail: { tab: "ncert" } })
+      );
       const el = document.getElementById("class-10");
       el?.scrollIntoView({ behavior: "smooth" });
       return;
     }
 
     window.dispatchEvent(
-      new CustomEvent("studysetu:book", { detail: { book: selectedBook, tab: "ncert" } })
+      new CustomEvent("studysetu:book", {
+        detail: { book: selectedBook, tab: "ncert" },
+      })
     );
     const el = document.getElementById("class-9");
     el?.scrollIntoView({ behavior: "smooth" });
@@ -88,22 +109,20 @@ export default function FinderBar() {
         </div>
 
         <div className="flex flex-col gap-1.5 min-w-0">
-          <label htmlFor="finder-subject" className="text-sm font-bold text-white">
+          <label
+            htmlFor="finder-subject"
+            className="text-sm font-bold text-white"
+          >
             Subject
           </label>
           <select
             id="finder-subject"
             name="subject"
-            disabled={selectedClass === "X"}
-            value={selectedClass === "X" ? "Coming soon" : "Mathematics"}
+            value="Mathematics"
             onChange={() => {}}
-            className="w-full min-h-[48px] px-3.5 py-2 rounded-[14px] bg-white text-ink font-bold text-base disabled:opacity-80 focus:outline-[3px] focus:outline-orange focus:outline-offset-2"
+            className="w-full min-h-[48px] px-3.5 py-2 rounded-[14px] bg-white text-ink font-bold text-base focus:outline-[3px] focus:outline-orange focus:outline-offset-2"
           >
-            {selectedClass === "X" ? (
-              <option value="Coming soon">Coming soon</option>
-            ) : (
-              <option value="Mathematics">Mathematics</option>
-            )}
+            <option value="Mathematics">Mathematics</option>
           </select>
         </div>
 
@@ -114,17 +133,20 @@ export default function FinderBar() {
           <select
             id="finder-book"
             name="book"
-            disabled={selectedClass === "X"}
-            value={selectedClass === "X" ? "Coming soon" : selectedBook}
+            value={selectedClass === "X" ? "Mathematics" : selectedBook}
             onChange={(e) => handleBookChange(e.target.value as BookOption)}
-            className="w-full min-h-[48px] px-3.5 py-2 rounded-[14px] bg-white text-ink font-bold text-base disabled:opacity-80 focus:outline-[3px] focus:outline-orange focus:outline-offset-2"
+            className="w-full min-h-[48px] px-3.5 py-2 rounded-[14px] bg-white text-ink font-bold text-base focus:outline-[3px] focus:outline-orange focus:outline-offset-2"
           >
             {selectedClass === "X" ? (
-              <option value="Coming soon">Sessions coming soon</option>
+              <option value="Mathematics">Mathematics</option>
             ) : (
               <>
-                <option value="Ganita Manjari Part I">Ganita Manjari Part I</option>
-                <option value="Ganita Manjari Part II">Ganita Manjari Part II</option>
+                <option value="Ganita Manjari Part I">
+                  Ganita Manjari Part I
+                </option>
+                <option value="Ganita Manjari Part II">
+                  Ganita Manjari Part II
+                </option>
               </>
             )}
           </select>
