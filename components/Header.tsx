@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { channelUrl } from "@/content/data";
+import { channelUrl, withBasePath } from "@/content/data";
 
 function isValidUrl(url: string): boolean {
   return Boolean(url && url.trim() !== "" && !(url.startsWith("[") && url.endsWith("]")));
@@ -40,30 +41,17 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-cream/95 backdrop-blur-sm border-b border-[#E2DBD4]">
       <div className="max-w-[1100px] mx-auto px-4 min-h-[70px] flex items-center justify-between gap-4 relative">
         <Link href="/" className="inline-flex items-center gap-2.5 text-ink no-underline">
-          <svg
-            width="38"
-            height="38"
-            viewBox="0 0 38 38"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <rect width="38" height="38" rx="12" fill="#2B7E76" />
-            <path
-              d="M6 25C9.5 15 14 11.5 19 11.5C24 11.5 28.5 15 32 25"
-              stroke="#FF9D02"
-              strokeWidth="3"
-              strokeLinecap="round"
+          <span className="w-10 h-10 rounded-full overflow-hidden shrink-0 inline-flex items-center justify-center">
+            <Image
+              src={withBasePath("/images/logo.jpg")}
+              alt="Study Setu logo"
+              width={40}
+              height={40}
+              className="w-full h-full object-cover scale-[1.08]"
+              priority
             />
-            <path d="M5 25H33" stroke="#FBF7F4" strokeWidth="2.5" strokeLinecap="round" />
-            <path
-              d="M12.5 16.5V25M19 12V25M25.5 16.5V25"
-              stroke="#FBF7F4"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </svg>
-          <span className="font-[family-name:var(--font-heading)] text-2xl leading-none">
+          </span>
+          <span className="font-[family-name:var(--font-heading)] text-2xl leading-none font-extrabold tracking-tight">
             Study Setu
           </span>
         </Link>
