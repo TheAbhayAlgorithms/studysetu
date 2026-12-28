@@ -25,6 +25,50 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   overflow-x: clip;
+  transition: background-color 200ms ease-out, color 200ms ease-out;
+}
+
+/* ==========================================================================
+   Night / Dark Mode Theme Overrides
+   ========================================================================== */
+html.dark {
+  --color-cream: #171514;
+  --color-card-grey: #24211F;
+  --color-ink: #F5EFEA;
+  --color-deep-teal: #5BC4B8;
+  color-scheme: dark;
+}
+
+html.dark .bg-white {
+  background-color: #24211F;
+  color: #F5EFEA;
+}
+
+html.dark .text-ink {
+  color: #F5EFEA;
+}
+
+html.dark .bg-orange,
+html.dark .btn-primary,
+html.dark .btn-primary * {
+  color: #25211E;
+}
+
+html.dark .text-\[\#5A534D\] {
+  color: #C2B9B0;
+}
+
+html.dark .border-\[\#E2DBD4\] {
+  border-color: #38332F;
+}
+
+html.dark header {
+  background-color: rgba(23, 21, 20, 0.92);
+}
+
+html.dark #class-10 .bg-white {
+  background-color: #FBF7F4;
+  color: #25211E;
 }
 
 h1,

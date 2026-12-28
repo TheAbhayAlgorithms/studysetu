@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { channelUrl } from "@/content/data";
 
@@ -10,7 +10,31 @@ function isValidUrl(url: string): boolean {
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isDark, setIsDark] = useState(false);
   const hasChannel = isValidUrl(channelUrl);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("studysetu-theme");
+      if (saved === "dark") {
+        document.documentElement.classList.add("dark");
+        setIsDark(true);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  function toggleDarkMode() {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      window.localStorage.setItem("studysetu-theme", next ? "dark" : "light");
+    } catch {
+      // Ignore storage access errors
+    }
+  }
 
   return (
     <header className="sticky top-0 z-50 bg-cream/95 backdrop-blur-sm border-b border-[#E2DBD4]">
@@ -44,29 +68,50 @@ export default function Header() {
           </span>
         </Link>
 
-        <button
-          type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-expanded={menuOpen}
-          aria-controls="primary-nav"
-          aria-label="Toggle navigation menu"
-          className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-[14px] bg-card-grey border border-[#E2DBD4] text-ink cursor-pointer"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            aria-hidden="true"
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={toggleDarkMode}
+            aria-pressed={isDark}
+            aria-label={isDark ? "Switch to light mode" : "Switch to night mode"}
+            className="inline-flex items-center justify-center w-11 h-11 rounded-[14px] bg-card-grey border border-[#E2DBD4] text-ink cursor-pointer"
           >
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
-        </button>
+            {isDark ? (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="primary-nav"
+            aria-label="Toggle navigation menu"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-[14px] bg-card-grey border border-[#E2DBD4] text-ink cursor-pointer"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
 
         <nav
           id="primary-nav"
@@ -103,6 +148,26 @@ export default function Header() {
           >
             Links
           </Link>
+
+          <button
+            type="button"
+            onClick={toggleDarkMode}
+            aria-pressed={isDark}
+            aria-label={isDark ? "Switch to light mode" : "Switch to night mode"}
+            className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-[14px] bg-card-grey border border-[#E2DBD4] text-ink font-bold text-sm cursor-pointer hover:border-teal transition-colors"
+          >
+            {isDark ? (
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            ) : (
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            )}
+            <span>{isDark ? "Day" : "Night"}</span>
+          </button>
 
           {hasChannel ? (
             <a
