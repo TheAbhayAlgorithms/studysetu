@@ -13,17 +13,29 @@ import {
   links as ownerLinks,
   notes,
   officialBookPage,
+  officialClass10BookPage,
   papers,
   videos,
   type Link as LinkItem,
 } from "@/content/data";
 
 export default function HomePage() {
+  const class10ChapterNames = chapters
+    .filter((c) => c.class === "X")
+    .map((c) => c.title)
+    .join(", ");
+
   const builtInLinks: LinkItem[] = [
     {
       title: "NCERT Textbooks (Class IX Maths)",
       description: "Official NCERT textbook portal for Ganita Manjari.",
       url: officialBookPage,
+      category: "Official NCERT",
+    },
+    {
+      title: "NCERT Textbooks (Class X Maths)",
+      description: `Official NCERT Class X Mathematics chapters: ${class10ChapterNames}.`,
+      url: officialClass10BookPage,
       category: "Official NCERT",
     },
     {
