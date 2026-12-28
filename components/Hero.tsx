@@ -57,7 +57,7 @@ export default function Hero({ latestVideoTitle }: HeroProps) {
         {/* Right Column: Graduation-cap student illustration without background box */}
         <div className="flex justify-center" aria-hidden="true">
           <svg
-            className="w-full max-w-[330px] h-auto"
+            className="w-full max-w-[330px] h-auto hero-student-svg"
             viewBox="0 0 280 265"
             fill="none"
           >
