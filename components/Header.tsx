@@ -1,0 +1,129 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { channelUrl } from "@/content/data";
+
+function isValidUrl(url: string): boolean {
+  return Boolean(url && url.trim() !== "" && !(url.startsWith("[") && url.endsWith("]")));
+}
+
+export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const hasChannel = isValidUrl(channelUrl);
+
+  return (
+    <header className="sticky top-0 z-50 bg-cream/95 backdrop-blur-sm border-b border-[#E2DBD4]">
+      <div className="max-w-[1100px] mx-auto px-4 min-h-[70px] flex items-center justify-between gap-4 relative">
+        <Link href="/" className="inline-flex items-center gap-2.5 text-ink no-underline">
+          <svg
+            width="38"
+            height="38"
+            viewBox="0 0 38 38"
+            fill="none"
+            aria-hidden="true"
+            className="shrink-0"
+          >
+            <rect width="38" height="38" rx="12" fill="#2B7E76" />
+            <path
+              d="M6 25C9.5 15 14 11.5 19 11.5C24 11.5 28.5 15 32 25"
+              stroke="#FF9D02"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            <path d="M5 25H33" stroke="#FBF7F4" strokeWidth="2.5" strokeLinecap="round" />
+            <path
+              d="M12.5 16.5V25M19 12V25M25.5 16.5V25"
+              stroke="#FBF7F4"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span className="font-[family-name:var(--font-heading)] text-2xl leading-none">
+            Study Setu
+          </span>
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-expanded={menuOpen}
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+          className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-[14px] bg-card-grey border border-[#E2DBD4] text-ink cursor-pointer"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+
+        <nav
+          id="primary-nav"
+          aria-label="Primary navigation"
+          className={`${
+            menuOpen ? "flex" : "hidden"
+          } md:flex flex-col md:flex-row items-stretch md:items-center gap-3 md:gap-5 absolute md:static top-full left-0 right-0 bg-cream md:bg-transparent border-b md:border-none border-[#E2DBD4] px-4 py-4 md:p-0`}
+        >
+          <Link
+            href="#class-9"
+            onClick={() => setMenuOpen(false)}
+            className="font-bold text-ink hover:text-deep-teal py-1"
+          >
+            Class 9
+          </Link>
+          <Link
+            href="#class-10"
+            onClick={() => setMenuOpen(false)}
+            className="font-bold text-ink hover:text-deep-teal py-1"
+          >
+            Class 10
+          </Link>
+          <Link
+            href="#videos"
+            onClick={() => setMenuOpen(false)}
+            className="font-bold text-ink hover:text-deep-teal py-1"
+          >
+            Videos
+          </Link>
+          <Link
+            href="#links"
+            onClick={() => setMenuOpen(false)}
+            className="font-bold text-ink hover:text-deep-teal py-1"
+          >
+            Links
+          </Link>
+
+          {hasChannel ? (
+            <a
+              href={channelUrl}
+              target="_blank"
+              rel="noopener"
+              className="btn-primary !min-h-[42px] !py-2 !px-4 text-sm"
+            >
+              Watch on YouTube
+            </a>
+          ) : (
+            <Link
+              href="#videos"
+              onClick={() => setMenuOpen(false)}
+              className="btn-primary !min-h-[42px] !py-2 !px-4 text-sm"
+            >
+              Watch on YouTube
+            </Link>
+          )}
+        </nav>
+      </div>
+    </header>
+  );
+}

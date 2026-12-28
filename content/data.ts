@@ -1,0 +1,264 @@
+/**
+ * Study Setu — Content Data File
+ * ============================================================
+ * Edit ONLY this file to add notes, question papers, videos,
+ * and direct links. Save and run `npm run build` (or `npm run dev`).
+ * ============================================================
+ */
+
+export type ClassLevel = "IX" | "X";
+
+export interface Chapter {
+  class: ClassLevel;
+  subject: "Mathematics";
+  book: "Ganita Manjari Part I" | "Ganita Manjari Part II";
+  number: number;
+  title: string;
+  pdfUrl: string;
+}
+
+export interface Note {
+  class: ClassLevel;
+  subject: string;
+  chapter: number;
+  title: string;
+  type: "note";
+  link: string; // Local file like "/notes/file.pdf" or Google Drive link
+}
+
+export interface Paper {
+  class: ClassLevel;
+  subject: string;
+  year: string;
+  title: string;
+  type: "previous paper" | "sample paper" | "practice paper";
+  link: string; // Local file like "/papers/file.pdf" or Google Drive link
+}
+
+export interface Video {
+  title: string;
+  class: ClassLevel;
+  chapter: string;
+  url: string; // Any YouTube URL: watch?v=..., youtu.be/..., or /shorts/...
+}
+
+export interface Link {
+  title: string;
+  description: string;
+  url: string;
+  category: string;
+}
+
+// ------------------------------------------------------------
+// 1. YOUR YOUTUBE CHANNEL LINK
+// Example: "https://www.youtube.com/@StudySetuOfficial"
+// ------------------------------------------------------------
+export const channelUrl: string = "[YOUR CHANNEL LINK]";
+
+// ------------------------------------------------------------
+// 2. OFFICIAL PORTAL URLS
+// ------------------------------------------------------------
+export const officialBookPage = "https://ncert.nic.in/textbook.php?iemh1=2-8";
+export const cbseAcademicUrl = "https://cbseacademic.nic.in/";
+export const cbseSamplePapers2026 = "https://cbseacademic.nic.in/SQP_CLASSX_2026-27.html";
+
+// Helper for GitHub Pages basePath if configured
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export function withBasePath(path: string): string {
+  if (!path.startsWith("/")) return path;
+  return `${basePath}${path}`;
+}
+
+// ------------------------------------------------------------
+// 3. NCERT CLASS 9 MATHEMATICS CHAPTERS (Verified PDF links)
+// ------------------------------------------------------------
+export const chapters: Chapter[] = [
+  // Ganita Manjari Part I (Chapters 1–8)
+  {
+    class: "IX",
+    subject: "Mathematics",
+    book: "Ganita Manjari Part I",
+    number: 1,
+    title: "Orienting Yourself: The Use of Coordinates",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh101.pdf",
+  },
+  {
+    class: "IX",
+    subject: "Mathematics",
+    book: "Ganita Manjari Part I",
+    number: 2,
+    title: "Introduction to Linear Polynomials",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh102.pdf",
+  },
+  {
+    class: "IX",
+    subject: "Mathematics",
+    book: "Ganita Manjari Part I",
+    number: 3,
+    title: "The World of Numbers",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh103.pdf",
+  },
+  {
+    class: "IX",
+    subject: "Mathematics",
+    book: "Ganita Manjari Part I",
+    number: 4,
+    title: "Exploring Algebraic Identities",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh104.pdf",
+  },
+  {
+    class: "IX",
+    subject: "Mathematics",
+    book: "Ganita Manjari Part I",
+    number: 5,
+    title: "I'm Up and Down, and Round and Round",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh105.pdf",
+  },
+  {
+    class: "IX",
+    subject: "Mathematics",
+    book: "Ganita Manjari Part I",
+    number: 6,
+    title: "Measuring Space: Perimeter and Area",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh106.pdf",
+  },
+  {
+    class: "IX",
+    subject: "Mathematics",
+    book: "Ganita Manjari Part I",
+    number: 7,
+    title: "The Mathematics of Maybe: Introduction to Probability",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh107.pdf",
+  },
+  {
+    class: "IX",
+    subject: "Mathematics",
+    book: "Ganita Manjari Part I",
+    number: 8,
+    title: "Predicting What Comes Next: Exploring Sequences and Progressions",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh108.pdf",
+  },
+  // Ganita Manjari Part II (Chapters 9–14)
+  {
+    class: "IX",
+    subject: "Mathematics",
+    book: "Ganita Manjari Part II",
+    number: 9,
+    title: "Propositions and their Converses",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh201.pdf",
+  },
+  {
+    class: "IX",
+    subject: "Mathematics",
+    book: "Ganita Manjari Part II",
+    number: 10,
+    title: "How Quantities Combine: Understanding Data",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh202.pdf",
+  },
+  {
+    class: "IX",
+    subject: "Mathematics",
+    book: "Ganita Manjari Part II",
+    number: 11,
+    title: "The World of Algorithms",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh203.pdf",
+  },
+  {
+    class: "IX",
+    subject: "Mathematics",
+    book: "Ganita Manjari Part II",
+    number: 12,
+    title: "Quadrilaterals",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh204.pdf",
+  },
+  {
+    class: "IX",
+    subject: "Mathematics",
+    book: "Ganita Manjari Part II",
+    number: 13,
+    title: "Two Variables, One Line",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh205.pdf",
+  },
+  {
+    class: "IX",
+    subject: "Mathematics",
+    book: "Ganita Manjari Part II",
+    number: 14,
+    title: "Math of Space: Surface Area and Volume",
+    pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh206.pdf",
+  },
+];
+
+// ------------------------------------------------------------
+// 4. NOTES
+// Link can be a local file in public/notes/ (e.g. "/notes/ch1.pdf")
+// or a Google Drive link.
+//
+// Example:
+// {
+//   class: "IX",
+//   subject: "Mathematics",
+//   chapter: 1,
+//   title: "Ch 1: Coordinates — Quick Revision Notes",
+//   type: "note",
+//   link: "/notes/class9-ch1-coordinates.pdf",
+// },
+// ------------------------------------------------------------
+export const notes: Note[] = [
+  // Paste your notes here
+];
+
+// ------------------------------------------------------------
+// 5. PREVIOUS & PRACTICE QUESTION PAPERS
+// Link can be a local file in public/papers/ (e.g. "/papers/midterm.pdf")
+// or a Google Drive link.
+// Note: Class 9 has no board exam, so Class 9 papers are school or practice papers.
+//
+// Example:
+// {
+//   class: "IX",
+//   subject: "Mathematics",
+//   year: "2025",
+//   title: "Class 9 Mid-Term Practice Paper (Set A)",
+//   type: "practice paper",
+//   link: "/papers/class9-midterm-2025.pdf",
+// },
+// ------------------------------------------------------------
+export const papers: Paper[] = [
+  // Paste your question papers here
+];
+
+// ------------------------------------------------------------
+// 6. YOUTUBE VIDEOS
+// Paste any YouTube URL (watch?v=..., youtu.be/..., or /shorts/...).
+// The video ID is extracted automatically.
+//
+// Example:
+// {
+//   title: "Class 9 Ch 1 — Coordinates Explained",
+//   class: "IX",
+//   chapter: "Chapter 1",
+//   url: "https://www.youtube.com/watch?v=YOUR_VIDEO_ID",
+// },
+// ------------------------------------------------------------
+export const videos: Video[] = [
+  // [PASTE VIDEO LINKS]
+];
+
+// ------------------------------------------------------------
+// 7. EXTRA DIRECT LINKS
+// Official NCERT, CBSE Academic, and YouTube channel links are
+// included automatically. Add extra links below.
+//
+// Example:
+// {
+//   title: "CBSE Class 9 Syllabus 2026-27",
+//   description: "Official curriculum document from CBSE.",
+//   url: "https://cbseacademic.nic.in/curriculum_2026.html",
+//   category: "Official",
+// },
+// ------------------------------------------------------------
+export const links: Link[] = [
+  // Paste your extra links here
+];
