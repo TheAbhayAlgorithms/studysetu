@@ -7,6 +7,7 @@ interface BentoStatsProps {
   classCount: number;
   videoCount: number;
   noteCount: number;
+  paperCount?: number;
 }
 
 interface StatTile {
@@ -19,19 +20,26 @@ export default function BentoStats({
   classCount,
   videoCount,
   noteCount,
+  paperCount = 0,
 }: BentoStatsProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
-  const tiles: StatTile[] = [
-    { label: "Class 9 Maths chapters", target: chapterCount },
-    { label: "CBSE classes covered", target: classCount },
-  ];
+  const tiles: StatTile[] = [];
+  if (chapterCount > 0) {
+    tiles.push({ label: "NCERT Maths chapters", target: chapterCount });
+  }
+  if (classCount > 0) {
+    tiles.push({ label: "CBSE classes covered", target: classCount });
+  }
   if (videoCount > 0) {
     tiles.push({ label: "YouTube video lessons", target: videoCount });
   }
   if (noteCount > 0) {
     tiles.push({ label: "Study notes uploaded", target: noteCount });
+  }
+  if (paperCount > 0) {
+    tiles.push({ label: "Question papers", target: paperCount });
   }
 
   const [counts, setCounts] = useState<number[]>(() => tiles.map((t) => t.target));

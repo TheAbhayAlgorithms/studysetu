@@ -58,6 +58,13 @@ export default function HomePage() {
 
   const allLinks = [...builtInLinks, ...ownerLinks];
 
+  const uniqueClassesCount = new Set([
+    ...chapters.map((c) => c.class),
+    ...notes.map((n) => n.class),
+    ...papers.map((p) => p.class),
+    ...videos.map((v) => v.class),
+  ]).size;
+
   return (
     <>
       <Header />
@@ -229,12 +236,13 @@ export default function HomePage() {
           />
         </section>
 
-        {/* Bento Strip (Student image + real fact orange tiles) */}
+        {/* Bento Strip (Student image + dynamic real-fact orange tiles) */}
         <BentoStats
-          chapterCount={chapters.filter((c) => c.class === "IX").length}
-          classCount={2}
+          chapterCount={chapters.length}
+          classCount={uniqueClassesCount}
           videoCount={videos.length}
           noteCount={notes.length}
+          paperCount={papers.length}
         />
 
         {/* Videos Section */}
