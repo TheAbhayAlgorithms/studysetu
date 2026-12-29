@@ -25,7 +25,29 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   overflow-x: clip;
-  transition: background-color 200ms ease-out, color 200ms ease-out;
+}
+
+/* Smooth slow progression when toggling between Day & Night mode */
+html.theme-transition,
+html.theme-transition body,
+html.theme-transition header,
+html.theme-transition .bg-cream,
+html.theme-transition .bg-card-grey,
+html.theme-transition .bg-white,
+html.theme-transition h1,
+html.theme-transition h2,
+html.theme-transition h3,
+html.theme-transition h4,
+html.theme-transition p,
+html.theme-transition a,
+html.theme-transition span,
+html.theme-transition input,
+html.theme-transition button {
+  transition:
+    background-color 750ms ease-in-out,
+    color 750ms ease-in-out,
+    border-color 750ms ease-in-out,
+    filter 750ms ease-in-out !important;
 }
 
 /* ==========================================================================

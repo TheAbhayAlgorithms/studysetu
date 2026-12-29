@@ -28,6 +28,17 @@ export default function Header() {
 
   function toggleDarkMode() {
     const next = !isDark;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!prefersReduced) {
+      document.documentElement.classList.add("theme-transition");
+      window.setTimeout(() => {
+        document.documentElement.classList.remove("theme-transition");
+      }, 800);
+    }
+
     setIsDark(next);
     document.documentElement.classList.toggle("dark", next);
     try {
@@ -142,19 +153,33 @@ export default function Header() {
             onClick={toggleDarkMode}
             aria-pressed={isDark}
             aria-label={isDark ? "Switch to light mode" : "Switch to night mode"}
-            className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-[14px] bg-card-grey border border-[#E2DBD4] text-ink font-bold text-sm cursor-pointer hover:border-teal transition-colors"
+            className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card-grey border border-[#E2DBD4] text-ink font-bold text-sm cursor-pointer hover:border-teal transition-colors"
           >
-            {isDark ? (
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-              </svg>
-            ) : (
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-            )}
-            <span>{isDark ? "Day" : "Night"}</span>
+            <span
+              aria-hidden="true"
+              className={`relative w-10 h-5 rounded-full transition-colors duration-500 flex items-center px-0.5 ${
+                isDark ? "bg-teal" : "bg-[#D9D0C7]"
+              }`}
+            >
+              <span
+                className={`w-4 h-4 rounded-full bg-orange flex items-center justify-center transition-transform duration-500 ${
+                  isDark ? "translate-x-5" : "translate-x-0"
+                }`}
+              />
+            </span>
+            <span className="inline-flex items-center gap-1">
+              {isDark ? (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              ) : (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              )}
+              <span>{isDark ? "Night" : "Day"}</span>
+            </span>
           </button>
 
           {hasChannel ? (
