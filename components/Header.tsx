@@ -47,7 +47,7 @@ export default function Header() {
       document.documentElement.classList.add("theme-transition");
       window.setTimeout(() => {
         document.documentElement.classList.remove("theme-transition");
-      }, 800);
+      }, 220);
     }
 
     setIsDark(next);

@@ -27,7 +27,7 @@ body {
   overflow-x: clip;
 }
 
-/* Smooth slow progression when toggling between Day & Night mode */
+/* Normal smooth transition when toggling between Day & Night mode */
 html.theme-transition,
 html.theme-transition body,
 html.theme-transition header,
@@ -44,10 +44,10 @@ html.theme-transition span,
 html.theme-transition input,
 html.theme-transition button {
   transition:
-    background-color 750ms ease-in-out,
-    color 750ms ease-in-out,
-    border-color 750ms ease-in-out,
-    filter 750ms ease-in-out !important;
+    background-color 200ms ease-out,
+    color 200ms ease-out,
+    border-color 200ms ease-out,
+    filter 200ms ease-out !important;
 }
 
 /* ==========================================================================
