@@ -27,7 +27,9 @@ export default function ThemedSelect<T extends string>({
   triggerClassName = "",
 }: ThemedSelectProps<T>) {
   const [open, setOpen] = useState(false);
+  const [placement, setPlacement] = useState<"bottom" | "top">("bottom");
   const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const selectedOption =
     options.find((opt) => opt.value === value) ?? options[0];
@@ -58,11 +60,21 @@ export default function ThemedSelect<T extends string>({
     };
   }, [open]);
 
+  function toggleMenu() {
+    if (!open && triggerRef.current) {
+      const rect = triggerRef.current.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const spaceAbove = rect.top;
+      setPlacement(spaceBelow < 260 && spaceAbove > spaceBelow ? "top" : "bottom");
+    }
+    setOpen((prev) => !prev);
+  }
+
   function handleTriggerKeyDown(e: React.KeyboardEvent<HTMLButtonElement>) {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       if (!open) {
-        setOpen(true);
+        toggleMenu();
         return;
       }
       const idx = options.findIndex((o) => o.value === value);
@@ -81,12 +93,13 @@ export default function ThemedSelect<T extends string>({
       </label>
 
       <button
+        ref={triggerRef}
         id={id}
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-labelledby={`${id}-label ${id}`}
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={toggleMenu}
         onKeyDown={handleTriggerKeyDown}
         className={`w-full min-h-[48px] pl-4 pr-3.5 py-2 rounded-[14px] bg-white text-ink font-bold text-base flex items-center justify-between gap-3 cursor-pointer text-left transition-shadow ${
           open
@@ -117,7 +130,11 @@ export default function ThemedSelect<T extends string>({
         <ul
           role="listbox"
           aria-labelledby={`${id}-label`}
-          className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 max-h-64 overflow-y-auto bg-white border-2 border-[#E2DBD4] rounded-[16px] p-1.5 shadow-lg flex flex-col gap-1"
+          className={`absolute left-0 right-0 z-30 max-h-64 overflow-y-auto bg-white border-2 border-[#E2DBD4] rounded-[16px] p-1.5 shadow-lg flex flex-col gap-1 ${
+            placement === "top"
+              ? "bottom-[calc(100%+6px)] menu-origin-bottom"
+              : "top-[calc(100%+6px)] menu-origin-top"
+          }`}
         >
           {options.map((opt) => {
             const isSelected = opt.value === value;

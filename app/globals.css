@@ -144,7 +144,7 @@ h4 {
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
+  transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 2px), 0);
   background-color: #FFA71A;
 }
 
@@ -206,7 +206,7 @@ h4 {
 }
 
 .btn-secondary:hover {
-  transform: translateY(-2px);
+  transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 2px), 0);
   background-color: var(--color-teal);
   color: #FFFFFF;
 }
@@ -280,6 +280,44 @@ h4 {
   }
 }
 
+/* Origin-aware menu animations */
+.menu-origin-top {
+  transform-origin: top center;
+  animation: menuOriginTop 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.menu-origin-top-right {
+  transform-origin: top right;
+  animation: menuOriginTop 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.menu-origin-bottom {
+  transform-origin: bottom center;
+  animation: menuOriginBottom 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes menuOriginTop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes menuOriginBottom {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* Bento fade & rise */
 .bento-reveal {
   opacity: 0;
@@ -301,7 +339,10 @@ h4 {
   .stroke-draw-loop,
   .spark-twinkle,
   .btn-highlight,
-  .btn-highlight::after {
+  .btn-highlight::after,
+  .menu-origin-top,
+  .menu-origin-top-right,
+  .menu-origin-bottom {
     animation: none !important;
     stroke-dashoffset: 0 !important;
   }

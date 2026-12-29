@@ -105,7 +105,7 @@ export default function Header() {
           id="primary-nav"
           aria-label="Primary navigation"
           className={`${
-            menuOpen ? "flex" : "hidden"
+            menuOpen ? "flex menu-origin-top-right" : "hidden"
           } md:flex flex-col md:flex-row items-stretch md:items-center gap-3 md:gap-5 absolute md:static top-full left-0 right-0 bg-cream md:bg-transparent border-b md:border-none border-[#E2DBD4] px-4 py-4 md:p-0`}
         >
           <Link
