@@ -2,14 +2,18 @@ import Link from "next/link";
 import { channelUrl } from "@/content/data";
 
 interface EmptyStateProps {
+  title?: string;
   message?: string;
 }
 
 function isValidUrl(url: string): boolean {
-  return Boolean(url && url.trim() !== "" && !(url.startsWith("[") && url.endsWith("]")));
+  return Boolean(
+    url && url.trim() !== "" && !(url.startsWith("[") && url.endsWith("]"))
+  );
 }
 
 export default function EmptyState({
+  title = "Uploading soon",
   message = "We are preparing this section. Check back soon or watch lessons on YouTube.",
 }: EmptyStateProps) {
   const hasChannel = isValidUrl(channelUrl);
@@ -24,7 +28,14 @@ export default function EmptyState({
         aria-hidden="true"
         className="mx-auto mb-3"
       >
-        <circle cx="32" cy="32" r="28" fill="#FBF7F4" stroke="#E2DBD4" strokeWidth="2" />
+        <circle
+          cx="32"
+          cy="32"
+          r="28"
+          fill="#FBF7F4"
+          stroke="#E2DBD4"
+          strokeWidth="2"
+        />
         <rect
           x="20"
           y="20"
@@ -53,7 +64,14 @@ export default function EmptyState({
           strokeWidth="2"
           strokeLinecap="round"
         />
-        <circle cx="44" cy="44" r="9" fill="#2B7E76" stroke="#FBF7F4" strokeWidth="2" />
+        <circle
+          cx="44"
+          cy="44"
+          r="9"
+          fill="#2B7E76"
+          stroke="#FBF7F4"
+          strokeWidth="2"
+        />
         <path
           d="M44 40V45M44 47.5H44.01"
           stroke="#FBF7F4"
@@ -62,15 +80,23 @@ export default function EmptyState({
         />
       </svg>
 
-      <h3 className="text-2xl mb-1 text-ink">Uploading soon</h3>
+      <h3 className="text-2xl mb-1 text-ink">{title}</h3>
       <p className="text-[#5A534D] max-w-sm mx-auto mb-4 text-sm">{message}</p>
 
       {hasChannel ? (
-        <a href={channelUrl} target="_blank" rel="noopener" className="btn-primary !min-h-[42px] !py-2 !px-4 text-sm">
+        <a
+          href={channelUrl}
+          target="_blank"
+          rel="noopener"
+          className="btn-primary !min-h-[44px] !py-2 !px-4 text-sm"
+        >
           Visit YouTube channel
         </a>
       ) : (
-        <Link href="#videos" className="btn-primary !min-h-[42px] !py-2 !px-4 text-sm">
+        <Link
+          href="#videos"
+          className="btn-primary !min-h-[44px] !py-2 !px-4 text-sm"
+        >
           Go to Videos
         </Link>
       )}

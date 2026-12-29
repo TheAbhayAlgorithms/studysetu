@@ -340,6 +340,18 @@ h4 {
   }
 }
 
+/* Section gentle fade-up on scroll */
+.fade-up-section {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 280ms ease-out, transform 280ms ease-out;
+}
+
+.fade-up-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* Bento fade & rise */
 .bento-reveal {
   opacity: 0;
@@ -369,7 +381,8 @@ h4 {
     stroke-dashoffset: 0 !important;
   }
 
-  .bento-reveal {
+  .bento-reveal,
+  .fade-up-section {
     opacity: 1;
     transform: none;
     transition: none;

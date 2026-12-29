@@ -1,11 +1,24 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
+import { isBeforeMathsExam } from "./BoardExamBanner";
 import TypewriterHeading from "./TypewriterHeading";
 
 interface HeroProps {
   latestVideoTitle?: string;
 }
 
+const emptySubscribe = () => () => {};
+
 export default function Hero({ latestVideoTitle }: HeroProps) {
+  const class10First = useSyncExternalStore(
+    emptySubscribe,
+    () => isBeforeMathsExam(),
+    () => true
+  );
+
+  const hasVideo = Boolean(latestVideoTitle);
   return (
     <section id="top" className="pt-8 md:pt-10">
       <div className="grid grid-cols-1 md:grid-cols-[1.05fr_0.95fr] gap-8 items-center">
@@ -18,8 +31,11 @@ export default function Hero({ latestVideoTitle }: HeroProps) {
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5">
-            <Link href="#class-9" className="btn-primary btn-highlight group">
-              <span>Start with Class 9</span>
+            <Link
+              href={class10First ? "#class-10" : "#class-9"}
+              className="btn-primary btn-highlight group"
+            >
+              <span>{class10First ? "Start with Class 10" : "Start with Class 9"}</span>
               <span
                 aria-hidden="true"
                 className="inline-block transition-transform duration-200 group-hover:translate-x-1"
@@ -228,43 +244,52 @@ export default function Hero({ latestVideoTitle }: HeroProps) {
         </div>
       </div>
 
-      {/* Two Small Hero Cards */}
-      <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Link
-          href="#videos"
-          className="hover-card flex items-center gap-4 bg-card-grey rounded-[24px] p-5 no-underline text-ink"
-        >
-          <span className="card-doodle w-12 h-12 rounded-2xl bg-teal text-white flex items-center justify-center shrink-0">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+      {/* Hero Quick Cards (Hide Latest video when empty, no gap left) */}
+      <div
+        className={`mt-8 grid grid-cols-1 ${
+          hasVideo ? "md:grid-cols-2" : ""
+        } gap-4`}
+      >
+        {hasVideo && (
+          <Link
+            href="#videos"
+            className="hover-card flex items-center gap-4 bg-card-grey rounded-[24px] p-5 no-underline text-ink active:scale-[0.98]"
+          >
+            <span className="card-doodle w-12 h-12 rounded-2xl bg-teal text-white flex items-center justify-center shrink-0">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+            </span>
+            <span className="flex-1 min-w-0">
+              <strong className="block font-[family-name:var(--font-heading)] text-2xl font-normal leading-tight">
+                Latest video
+              </strong>
+              <span className="block text-sm text-[#5A534D] truncate">
+                {latestVideoTitle}
+              </span>
+            </span>
+            <span
+              className="card-arrow text-xl font-bold text-deep-teal"
               aria-hidden="true"
             >
-              <polygon points="6 4 20 12 6 20 6 4" />
-            </svg>
-          </span>
-          <span className="flex-1 min-w-0">
-            <strong className="block font-[family-name:var(--font-heading)] text-2xl font-normal leading-tight">
-              Latest video
-            </strong>
-            <span className="block text-sm text-[#5A534D] truncate">
-              {latestVideoTitle || "Watch step-by-step chapter explanations."}
+              &rarr;
             </span>
-          </span>
-          <span className="card-arrow text-xl font-bold text-deep-teal" aria-hidden="true">
-            &rarr;
-          </span>
-        </Link>
+          </Link>
+        )}
 
         <Link
           href="#c9-papers"
-          className="hover-card flex items-center gap-4 bg-card-grey rounded-[24px] p-5 no-underline text-ink"
+          className="hover-card flex items-center gap-4 bg-card-grey rounded-[24px] p-5 no-underline text-ink active:scale-[0.98]"
         >
           <span className="card-doodle w-12 h-12 rounded-2xl bg-teal text-white flex items-center justify-center shrink-0">
             <svg
@@ -292,7 +317,10 @@ export default function Hero({ latestVideoTitle }: HeroProps) {
               School, practice &amp; CBSE sample papers.
             </span>
           </span>
-          <span className="card-arrow text-xl font-bold text-deep-teal" aria-hidden="true">
+          <span
+            className="card-arrow text-xl font-bold text-deep-teal"
+            aria-hidden="true"
+          >
             &rarr;
           </span>
         </Link>

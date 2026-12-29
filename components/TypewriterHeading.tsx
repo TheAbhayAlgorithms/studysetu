@@ -15,14 +15,14 @@ export default function TypewriterHeading() {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReduced) {
-      setCount(FULL_TEXT.length);
       return;
     }
 
     let current = 0;
     let direction: "typing" | "pausing" | "deleting" = "typing";
     let pauseTicks = 0;
-    setCount(0);
+
+    const rafId = window.requestAnimationFrame(() => setCount(0));
 
     const timer = window.setInterval(() => {
       if (direction === "typing") {
@@ -46,7 +46,10 @@ export default function TypewriterHeading() {
       }
     }, 75);
 
-    return () => window.clearInterval(timer);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearInterval(timer);
+    };
   }, []);
 
   const prefixText = FULL_TEXT.slice(0, Math.min(count, PREFIX.length));

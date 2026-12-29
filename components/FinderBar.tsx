@@ -16,26 +16,29 @@ export default function FinderBar() {
 
   // Read URL hash ONLY on client after mount to avoid hydration errors
   useEffect(() => {
-    const raw = window.location.hash.replace(/^#/, "");
-    if (!raw || !raw.includes("=")) return;
-    const params = new URLSearchParams(raw);
-    const cls = params.get("class");
-    const book = params.get("book");
-    if (cls === "X") {
-      setSelectedClass("X");
-      setSelectedBook("Mathematics");
-    } else if (cls === "IX") {
-      setSelectedClass("IX");
-      if (
-        book === "Ganita Manjari Part II" ||
-        book === "Ganita Manjari Part I"
-      ) {
-        setSelectedBook(book);
-        window.dispatchEvent(
-          new CustomEvent("studysetu:book", { detail: { book } })
-        );
+    const id = window.requestAnimationFrame(() => {
+      const raw = window.location.hash.replace(/^#/, "");
+      if (!raw || !raw.includes("=")) return;
+      const params = new URLSearchParams(raw);
+      const cls = params.get("class");
+      const book = params.get("book");
+      if (cls === "X") {
+        setSelectedClass("X");
+        setSelectedBook("Mathematics");
+      } else if (cls === "IX") {
+        setSelectedClass("IX");
+        if (
+          book === "Ganita Manjari Part II" ||
+          book === "Ganita Manjari Part I"
+        ) {
+          setSelectedBook(book);
+          window.dispatchEvent(
+            new CustomEvent("studysetu:book", { detail: { book } })
+          );
+        }
       }
-    }
+    });
+    return () => window.cancelAnimationFrame(id);
   }, []);
 
   function writeHash(cls: "IX" | "X", book: BookOption) {

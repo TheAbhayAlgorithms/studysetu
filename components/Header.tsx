@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { channelUrl, withBasePath } from "@/content/data";
+import { isBeforeMathsExam } from "./BoardExamBanner";
+
+const emptySubscribe = () => () => {};
 
 function isValidUrl(url: string): boolean {
   return Boolean(url && url.trim() !== "" && !(url.startsWith("[") && url.endsWith("]")));
@@ -12,18 +15,26 @@ function isValidUrl(url: string): boolean {
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const class10First = useSyncExternalStore(
+    emptySubscribe,
+    () => isBeforeMathsExam(),
+    () => true
+  );
   const hasChannel = isValidUrl(channelUrl);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem("studysetu-theme");
-      if (saved === "dark") {
-        document.documentElement.classList.add("dark");
-        setIsDark(true);
+    const id = window.requestAnimationFrame(() => {
+      try {
+        const saved = window.localStorage.getItem("studysetu-theme");
+        if (saved === "dark") {
+          document.documentElement.classList.add("dark");
+          setIsDark(true);
+        }
+      } catch {
+        // Ignore storage access errors
       }
-    } catch {
-      // Ignore storage access errors
-    }
+    });
+    return () => window.cancelAnimationFrame(id);
   }, []);
 
   function toggleDarkMode() {
@@ -117,33 +128,54 @@ export default function Header() {
           aria-label="Primary navigation"
           className={`${
             menuOpen ? "flex menu-origin-top-right" : "hidden"
-          } md:flex flex-col md:flex-row items-stretch md:items-center gap-3 md:gap-5 absolute md:static top-full left-0 right-0 bg-cream md:bg-transparent border-b md:border-none border-[#E2DBD4] px-4 py-4 md:p-0`}
+          } md:flex flex-col md:flex-row items-stretch md:items-center gap-2 md:gap-5 absolute md:static top-full left-0 right-0 bg-cream md:bg-transparent border-b md:border-none border-[#E2DBD4] px-4 py-4 md:p-0`}
         >
-          <Link
-            href="#class-9"
-            onClick={() => setMenuOpen(false)}
-            className="font-bold text-ink hover:text-deep-teal py-1"
-          >
-            Class 9
-          </Link>
-          <Link
-            href="#class-10"
-            onClick={() => setMenuOpen(false)}
-            className="font-bold text-ink hover:text-deep-teal py-1"
-          >
-            Class 10
-          </Link>
+          {class10First ? (
+            <>
+              <Link
+                href="#class-10"
+                onClick={() => setMenuOpen(false)}
+                className="font-bold text-ink hover:text-deep-teal min-h-[44px] flex items-center py-1"
+              >
+                Class 10
+              </Link>
+              <Link
+                href="#class-9"
+                onClick={() => setMenuOpen(false)}
+                className="font-bold text-ink hover:text-deep-teal min-h-[44px] flex items-center py-1"
+              >
+                Class 9
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                href="#class-9"
+                onClick={() => setMenuOpen(false)}
+                className="font-bold text-ink hover:text-deep-teal min-h-[44px] flex items-center py-1"
+              >
+                Class 9
+              </Link>
+              <Link
+                href="#class-10"
+                onClick={() => setMenuOpen(false)}
+                className="font-bold text-ink hover:text-deep-teal min-h-[44px] flex items-center py-1"
+              >
+                Class 10
+              </Link>
+            </>
+          )}
           <Link
             href="#videos"
             onClick={() => setMenuOpen(false)}
-            className="font-bold text-ink hover:text-deep-teal py-1"
+            className="font-bold text-ink hover:text-deep-teal min-h-[44px] flex items-center py-1"
           >
             Videos
           </Link>
           <Link
             href="#links"
             onClick={() => setMenuOpen(false)}
-            className="font-bold text-ink hover:text-deep-teal py-1"
+            className="font-bold text-ink hover:text-deep-teal min-h-[44px] flex items-center py-1"
           >
             Links
           </Link>
@@ -173,7 +205,8 @@ export default function Header() {
               href={channelUrl}
               target="_blank"
               rel="noopener"
-              className="btn-primary !min-h-[42px] !py-2 !px-4 text-sm"
+              onClick={() => setMenuOpen(false)}
+              className="btn-primary !min-h-[44px] !py-2 !px-4 text-sm"
             >
               Watch on YouTube
             </a>
