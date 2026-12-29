@@ -55,8 +55,31 @@ export default function ChapterCard({
               checked={isDone}
               onChange={() => toggleDone(chapter.id)}
               aria-label={`Mark Chapter ${chapter.number} (${chapter.title}) as done`}
-              className="w-5 h-5 accent-[#2B7E76] cursor-pointer rounded"
+              className="sr-only"
             />
+            <span
+              aria-hidden="true"
+              className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors duration-200 ${
+                isDone
+                  ? "bg-teal border-teal text-white"
+                  : "bg-white border-[#B9B0A7]"
+              }`}
+            >
+              {isDone && (
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              )}
+            </span>
             <span>Done</span>
           </label>
         </div>

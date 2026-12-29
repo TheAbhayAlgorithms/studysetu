@@ -23,12 +23,23 @@ function getDaysToMathsExamIST(): number | null {
   return Math.max(0, Math.round((examDayIST - todayIST) / 86_400_000));
 }
 
-const emptySubscribe = () => () => {};
+// Re-check every minute and on tab focus so the day count updates automatically at midnight IST
+function subscribeCountdown(callback: () => void) {
+  const timer = window.setInterval(callback, 60_000);
+  const onFocus = () => callback();
+  document.addEventListener("visibilitychange", onFocus);
+  window.addEventListener("focus", onFocus);
+  return () => {
+    window.clearInterval(timer);
+    document.removeEventListener("visibilitychange", onFocus);
+    window.removeEventListener("focus", onFocus);
+  };
+}
 
 export default function BoardExamBanner() {
   // Null on SSR/hydration to avoid server/browser date mismatch
   const daysLeft = useSyncExternalStore(
-    emptySubscribe,
+    subscribeCountdown,
     () => getDaysToMathsExamIST(),
     () => null
   );

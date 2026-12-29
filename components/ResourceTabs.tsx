@@ -176,20 +176,15 @@ export default function ResourceTabs({
             <p className="text-sm font-bold text-ink m-0">
               {doneCount} of {totalChapters} chapters done
             </p>
-            <div className="flex items-center gap-3 flex-wrap">
-              <span className="text-xs text-[#5A534D]">
-                Progress is saved only in this browser
-              </span>
-              {doneCount > 0 && (
-                <button
-                  type="button"
-                  onClick={resetProgress}
-                  className="text-xs font-bold text-deep-teal underline underline-offset-4 min-h-[44px] px-2 cursor-pointer"
-                >
-                  Reset progress
-                </button>
-              )}
-            </div>
+            {doneCount > 0 && (
+              <button
+                type="button"
+                onClick={resetProgress}
+                className="text-xs font-bold text-deep-teal underline underline-offset-4 min-h-[44px] px-2 cursor-pointer"
+              >
+                Reset progress
+              </button>
+            )}
           </div>
           <div
             className="w-full h-2.5 bg-white rounded-full overflow-hidden border border-[#E2DBD4]"
