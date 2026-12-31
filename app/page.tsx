@@ -9,7 +9,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import { ProgressProvider } from "@/components/ProgressContext";
 import ScrollReveal from "@/components/ScrollReveal";
-import VideosSection from "@/components/VideosSection";
 import {
   chapters,
   links as ownerLinks,
@@ -225,11 +224,6 @@ export default function HomePage() {
             noteCount={notes.length}
             paperCount={papers.length}
           />
-        </ScrollReveal>
-
-        {/* Videos Section */}
-        <ScrollReveal>
-          <VideosSection videos={videos} />
         </ScrollReveal>
 
         {/* Direct Links Section */}
