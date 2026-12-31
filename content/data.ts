@@ -52,6 +52,13 @@ export interface Link {
   category: string;
 }
 
+export interface SamplePaperSubject {
+  subject: string;
+  code: string;
+  sqpUrl: string;
+  msUrl: string;
+}
+
 // ------------------------------------------------------------
 // 1. YOUR YOUTUBE CHANNEL LINK
 // Example: "https://www.youtube.com/@StudySetuOfficial"
@@ -65,6 +72,57 @@ export const officialBookPage = "https://ncert.nic.in/textbook.php?iemh1=2-8";
 export const officialClass10BookPage = "https://ncert.nic.in/textbook.php?jemh1=0-14";
 export const cbseAcademicUrl = "https://cbseacademic.nic.in/";
 export const cbseSamplePapers2026 = "https://cbseacademic.nic.in/SQP_CLASSX_2026-27.html";
+
+export const class10SamplePapers2026: SamplePaperSubject[] = [
+  {
+    subject: "English (Language & Literature)",
+    code: "184",
+    sqpUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/EnglishL-SQP.pdf",
+    msUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/EnglishL-MS.pdf",
+  },
+  {
+    subject: "English (Communicative)",
+    code: "101",
+    sqpUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/EnglishComm-SQP.pdf",
+    msUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/EnglishComm-MS.pdf",
+  },
+  {
+    subject: "Hindi Course A",
+    code: "002",
+    sqpUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/HindiCourseA-SQP.pdf",
+    msUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/HindiCourseA-MS.pdf",
+  },
+  {
+    subject: "Hindi Course B",
+    code: "085",
+    sqpUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/HindiCourseB-SQP.pdf",
+    msUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/HindiCourseB-MS.pdf",
+  },
+  {
+    subject: "Science",
+    code: "086",
+    sqpUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/Science-SQP.pdf",
+    msUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/Science-MS.pdf",
+  },
+  {
+    subject: "Social Science",
+    code: "087",
+    sqpUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/SocialScience-SQP.pdf",
+    msUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/SocialScience-MS.pdf",
+  },
+  {
+    subject: "Mathematics (Basic)",
+    code: "241",
+    sqpUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsBasic-SQP.pdf",
+    msUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsBasic-MS.pdf",
+  },
+  {
+    subject: "Mathematics (Standard)",
+    code: "041",
+    sqpUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsStandard-SQP.pdf",
+    msUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsStandard-MS.pdf",
+  },
+];
 
 // Helper for GitHub Pages basePath if configured
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";

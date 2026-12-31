@@ -11,7 +11,6 @@ import { ProgressProvider } from "@/components/ProgressContext";
 import ScrollReveal from "@/components/ScrollReveal";
 import VideosSection from "@/components/VideosSection";
 import {
-  cbseSamplePapers2026,
   chapters,
   links as ownerLinks,
   notes,
@@ -38,8 +37,9 @@ export default function HomePage() {
     },
     {
       title: "CBSE Class 10 Sample Papers (2026–27)",
-      description: "Official Class X sample question papers and marking schemes.",
-      url: cbseSamplePapers2026,
+      description:
+        "Official Class X sample question papers and marking schemes for English, Hindi, Science, Social Science & Maths.",
+      url: "/class-10-sample-papers",
       category: "Official CBSE",
     },
   ];
@@ -261,14 +261,23 @@ export default function HomePage() {
                   </div>
 
                   <div>
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener"
-                      className="btn-primary !min-h-[44px] !py-2 !px-4 text-sm"
-                    >
-                      Open link
-                    </a>
+                    {item.url.startsWith("/") ? (
+                      <Link
+                        href={item.url}
+                        className="btn-primary !min-h-[44px] !py-2 !px-4 text-sm"
+                      >
+                        Open link
+                      </Link>
+                    ) : (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener"
+                        className="btn-primary !min-h-[44px] !py-2 !px-4 text-sm"
+                      >
+                        Open link
+                      </a>
+                    )}
                   </div>
                 </article>
               ))}
