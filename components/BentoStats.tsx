@@ -53,8 +53,8 @@ export default function BentoStats({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReduced || !("IntersectionObserver" in window)) {
-      setVisible(true);
-      return;
+      const id = window.requestAnimationFrame(() => setVisible(true));
+      return () => window.cancelAnimationFrame(id);
     }
 
     const observer = new IntersectionObserver(

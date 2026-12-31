@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import MagneticEffect from "@/components/MagneticEffect";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -17,7 +18,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Study Setu — Class 9 & 10 NCERT Chapters, Notes & Papers",
+  title: "StudySetu",
   description:
     "A warm, playful, and uncluttered study website for CBSE Class 9 and Class 10 students: NCERT chapters, notes, previous question papers, and YouTube lessons.",
   openGraph: {
@@ -41,7 +42,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${plusJakartaSans.variable} ${inter.variable}`}>
-      <body className="bg-cream text-ink antialiased">{children}</body>
+      <body className="bg-cream text-ink antialiased">
+        <MagneticEffect />
+        {children}
+      </body>
     </html>
   );
 }

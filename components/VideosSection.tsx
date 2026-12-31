@@ -11,7 +11,9 @@ interface VideosSectionProps {
 }
 
 function isValidUrl(url: string): boolean {
-  return Boolean(url && url.trim() !== "" && !(url.startsWith("[") && url.endsWith("]")));
+  return Boolean(
+    url && url.trim() !== "" && !(url.startsWith("[") && url.endsWith("]"))
+  );
 }
 
 export default function VideosSection({ videos }: VideosSectionProps) {
@@ -40,23 +42,25 @@ export default function VideosSection({ videos }: VideosSectionProps) {
           </p>
         </div>
 
-        {hasChannel ? (
-          <a href={channelUrl} target="_blank" rel="noopener" className="btn-primary">
-            Visit channel
-          </a>
-        ) : (
-          <span
-            aria-disabled="true"
-            title="Replace [YOUR CHANNEL LINK] in content/data.ts"
-            className="btn-secondary opacity-70 cursor-not-allowed"
+        {/* Keep one main action per section: show subtle text link when videos exist */}
+        {validVideos.length > 0 && hasChannel && (
+          <a
+            href={channelUrl}
+            target="_blank"
+            rel="noopener"
+            className="text-deep-teal font-bold underline underline-offset-4 text-sm min-h-[44px] inline-flex items-center"
           >
-            Visit channel (Coming soon)
-          </span>
+            Visit YouTube channel &rarr;
+          </a>
         )}
       </div>
 
       {/* Filter chips (Selected = teal fill with tick) */}
-      <div className="flex flex-wrap gap-2 mb-5" role="group" aria-label="Filter videos by class">
+      <div
+        className="flex flex-wrap gap-2 mb-5"
+        role="group"
+        aria-label="Filter videos by class"
+      >
         {(
           [
             { key: "all", label: "All" },
@@ -70,7 +74,7 @@ export default function VideosSection({ videos }: VideosSectionProps) {
               key={chip.key}
               type="button"
               onClick={() => setFilter(chip.key)}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-bold text-sm cursor-pointer transition-colors ${
+              className={`inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full font-bold text-sm cursor-pointer transition-colors duration-200 ${
                 active
                   ? "bg-teal text-white"
                   : "bg-card-grey text-ink hover:bg-[#E4DFDA]"
@@ -85,7 +89,10 @@ export default function VideosSection({ videos }: VideosSectionProps) {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {validVideos.length === 0 ? (
-          <EmptyState message="YouTube video lessons pasted in content/data.ts will appear here." />
+          <EmptyState
+            title="Videos coming soon"
+            message="First lesson coming soon, subscribe to catch it."
+          />
         ) : (
           validVideos.map(({ video, id }) => (
             <VideoCard key={`${id}-${video.title}`} video={video} videoId={id} />

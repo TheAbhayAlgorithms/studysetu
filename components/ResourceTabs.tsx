@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type { Chapter, Note, Paper } from "@/content/data";
+import type { Chapter, Note, Paper, Video } from "@/content/data";
 import {
   cbseSamplePapers2026,
   officialBookPage,
@@ -11,12 +11,15 @@ import {
 import ChapterCard from "./ChapterCard";
 import EmptyState from "./EmptyState";
 import type { BookOption } from "./FinderBar";
+import { useProgress } from "./ProgressContext";
+import ThemedSelect from "./ThemedSelect";
 
 interface ResourceTabsProps {
   classLevel: "IX" | "X";
   chapters?: Chapter[];
   notes: Note[];
   papers: Paper[];
+  videos?: Video[];
 }
 
 function isLocalFile(link: string): boolean {
@@ -29,40 +32,61 @@ export default function ResourceTabs({
   chapters = [],
   notes,
   papers,
+  videos = [],
 }: ResourceTabsProps) {
   const isClass9 = classLevel === "IX";
+  const { doneIds, resetProgress, hydrated } = useProgress();
 
-  const [c9Tab, setC9Tab] = useState<"ncert" | "notes" | "papers">("ncert");
-  const [c10Tab, setC10Tab] = useState<"ncert" | "notes" | "papers">("ncert");
-  const [activeBook, setActiveBook] = useState<BookOption>("Ganita Manjari Part I");
+  const [activeTab, setActiveTab] = useState<"ncert" | "notes" | "papers">(
+    "ncert"
+  );
+  const [activeBook, setActiveBook] = useState<BookOption>(
+    "Ganita Manjari Part I"
+  );
 
   const [noteChapterFilter, setNoteChapterFilter] = useState<string>("all");
   const [noteQuery, setNoteQuery] = useState("");
   const [paperYearFilter, setPaperYearFilter] = useState<string>("all");
   const [paperQuery, setPaperQuery] = useState("");
 
-  // Sync with FinderBar events & hash jumps
+  // Sync with FinderBar events & #c9-papers / #c9-notes hash jumps
   useEffect(() => {
+    function scrollToIdAfterRender(id: string) {
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+
     if (!isClass9) {
       function onC10TabEvent(e: Event) {
-        const detail = (e as CustomEvent<{ tab?: "ncert" | "notes" | "papers" }>).detail;
-        if (detail?.tab) setC10Tab(detail.tab);
+        const detail = (
+          e as CustomEvent<{ tab?: "ncert" | "notes" | "papers" }>
+        ).detail;
+        if (detail?.tab) setActiveTab(detail.tab);
       }
       window.addEventListener("studysetu:c10tab", onC10TabEvent);
-      return () => window.removeEventListener("studysetu:c10tab", onC10TabEvent);
+      return () =>
+        window.removeEventListener("studysetu:c10tab", onC10TabEvent);
     }
 
     function onBookEvent(e: Event) {
-      const detail = (e as CustomEvent<{ book?: BookOption; tab?: "ncert" | "notes" | "papers" }>).detail;
+      const detail = (
+        e as CustomEvent<{
+          book?: BookOption;
+          tab?: "ncert" | "notes" | "papers";
+        }>
+      ).detail;
       if (detail?.book) setActiveBook(detail.book);
-      if (detail?.tab) setC9Tab(detail.tab);
+      if (detail?.tab) setActiveTab(detail.tab);
     }
 
     function onHashJump() {
       if (window.location.hash === "#c9-papers") {
-        setC9Tab("papers");
+        setActiveTab("papers");
+        scrollToIdAfterRender("c9-papers");
       } else if (window.location.hash === "#c9-notes") {
-        setC9Tab("notes");
+        setActiveTab("notes");
+        scrollToIdAfterRender("c9-notes");
       }
     }
 
@@ -136,97 +160,120 @@ export default function ResourceTabs({
     });
   }, [classPapers, paperYearFilter, paperQuery]);
 
-  const activeTab = isClass9 ? c9Tab : c10Tab;
+  const totalChapters = chapters.length;
+  const doneCount = hydrated
+    ? chapters.filter((c) => doneIds.has(c.id)).length
+    : 0;
+  const progressPct =
+    totalChapters > 0 ? Math.round((doneCount / totalChapters) * 100) : 0;
 
   return (
     <div>
+      {/* Progress Bar & Counter */}
+      {totalChapters > 0 && (
+        <div className="bg-card-grey rounded-[20px] p-4 mb-5 border border-[#E2DBD4]">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <p className="text-sm font-bold text-ink m-0">
+              {doneCount} of {totalChapters} chapters done
+            </p>
+            {doneCount > 0 && (
+              <button
+                type="button"
+                onClick={resetProgress}
+                className="text-xs font-bold text-deep-teal underline underline-offset-4 min-h-[44px] px-2 cursor-pointer"
+              >
+                Reset progress
+              </button>
+            )}
+          </div>
+          <div
+            className="w-full h-2.5 bg-white rounded-full overflow-hidden border border-[#E2DBD4]"
+            role="progressbar"
+            aria-valuenow={progressPct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`Class ${classLevel === "X" ? "10" : "9"} chapter progress`}
+          >
+            <div
+              className="h-full bg-teal rounded-full transition-all duration-300 ease-out"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+        </div>
+      )}
+
       {/* Pill Tabs (Selected = teal fill with tick) */}
-      <div className="flex flex-wrap gap-2.5 mb-5" role="tablist" aria-label={`Class ${classLevel} resources`}>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "ncert"}
-          onClick={() => (isClass9 ? setC9Tab("ncert") : setC10Tab("ncert"))}
-          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-bold text-sm cursor-pointer transition-colors ${
-            activeTab === "ncert"
-              ? isClass9
-                ? "bg-teal text-white"
-                : "bg-white text-ink"
-              : isClass9
-              ? "bg-card-grey text-ink hover:bg-[#E4DFDA]"
-              : "bg-white/15 text-white hover:bg-white/25"
-          }`}
-        >
-          {activeTab === "ncert" && <span aria-hidden="true">&#10003;</span>}
-          NCERT Book
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "notes"}
-          onClick={() => (isClass9 ? setC9Tab("notes") : setC10Tab("notes"))}
-          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-bold text-sm cursor-pointer transition-colors ${
-            activeTab === "notes"
-              ? isClass9
-                ? "bg-teal text-white"
-                : "bg-white text-ink"
-              : isClass9
-              ? "bg-card-grey text-ink hover:bg-[#E4DFDA]"
-              : "bg-white/15 text-white hover:bg-white/25"
-          }`}
-        >
-          {activeTab === "notes" && <span aria-hidden="true">&#10003;</span>}
-          Notes
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "papers"}
-          onClick={() => (isClass9 ? setC9Tab("papers") : setC10Tab("papers"))}
-          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-bold text-sm cursor-pointer transition-colors ${
-            activeTab === "papers"
-              ? isClass9
-                ? "bg-teal text-white"
-                : "bg-white text-ink"
-              : isClass9
-              ? "bg-card-grey text-ink hover:bg-[#E4DFDA]"
-              : "bg-white/15 text-white hover:bg-white/25"
-          }`}
-        >
-          {activeTab === "papers" && <span aria-hidden="true">&#10003;</span>}
-          Papers
-        </button>
+      <div
+        className="flex flex-wrap gap-2.5 mb-5"
+        role="tablist"
+        aria-label={`Class ${classLevel} resources`}
+      >
+        {(
+          [
+            { key: "ncert", label: "NCERT Book" },
+            { key: "notes", label: "Notes" },
+            { key: "papers", label: "Papers" },
+          ] as const
+        ).map((tab) => {
+          const selected = activeTab === tab.key;
+          return (
+            <button
+              key={tab.key}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => setActiveTab(tab.key)}
+              className={`inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full font-bold text-sm cursor-pointer transition-colors duration-200 ${
+                selected
+                  ? "bg-teal text-white"
+                  : "bg-card-grey text-ink hover:bg-[#E4DFDA]"
+              }`}
+            >
+              {selected && <span aria-hidden="true">&#10003;</span>}
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
 
-      {/* NCERT Book Panel (Class 9 & Class 10) */}
+      {/* NCERT Book Panel */}
       {activeTab === "ncert" && (
-        <div role="tabpanel">
+        <div role="tabpanel" className="transition-opacity duration-200">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             {isClass9 ? (
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Select Mathematics book part">
-                {(["Ganita Manjari Part I", "Ganita Manjari Part II"] as BookOption[]).map((book) => {
+              <div
+                className="flex flex-wrap gap-2"
+                role="group"
+                aria-label="Select Mathematics book part"
+              >
+                {(
+                  [
+                    "Ganita Manjari Part I",
+                    "Ganita Manjari Part II",
+                  ] as BookOption[]
+                ).map((book) => {
                   const selected = activeBook === book;
                   return (
                     <button
                       key={book}
                       type="button"
                       onClick={() => setActiveBook(book)}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-bold text-sm cursor-pointer transition-colors ${
+                      className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full font-bold text-sm cursor-pointer transition-colors duration-200 ${
                         selected
                           ? "bg-teal text-white"
                           : "bg-card-grey text-ink hover:bg-[#E4DFDA]"
                       }`}
                     >
                       {selected && <span aria-hidden="true">&#10003;</span>}
-                      {book === "Ganita Manjari Part I" ? "Part I (Ch 1–8)" : "Part II (Ch 9–14)"}
+                      {book === "Ganita Manjari Part I"
+                        ? "Part I (Ch 1–8)"
+                        : "Part II (Ch 9–14)"}
                     </button>
                   );
                 })}
               </div>
             ) : (
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-bold text-sm bg-white/15 text-white">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-bold text-sm bg-card-grey text-ink">
                 Mathematics (14 Chapters)
               </span>
             )}
@@ -235,63 +282,63 @@ export default function ResourceTabs({
               href={isClass9 ? officialBookPage : officialClass10BookPage}
               target="_blank"
               rel="noopener"
-              className={`font-bold underline underline-offset-4 text-sm ${
-                isClass9 ? "text-deep-teal" : "text-white"
-              }`}
+              className="text-deep-teal font-bold underline underline-offset-4 text-sm min-h-[44px] inline-flex items-center"
             >
               Official NCERT Book Page &rarr;
             </a>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredChapters.map((ch) => (
-              <ChapterCard
-                key={`${ch.class}-${ch.number}`}
-                chapter={ch}
-                onOpenNotes={(num) => {
-                  setNoteChapterFilter(String(num));
-                  if (isClass9) {
-                    setC9Tab("notes");
-                  } else {
-                    setC10Tab("notes");
-                  }
-                }}
-              />
-            ))}
+            {filteredChapters.map((ch) => {
+              const matchedNote = classNotes.find(
+                (n) => n.chapter === ch.number
+              )?.link;
+              const matchedVideo = videos.find(
+                (v) =>
+                  v.class === classLevel &&
+                  v.chapter.toLowerCase().includes(String(ch.number))
+              )?.url;
+              return (
+                <ChapterCard
+                  key={ch.id}
+                  chapter={ch}
+                  matchedNoteLink={matchedNote}
+                  matchedVideoLink={matchedVideo}
+                />
+              );
+            })}
           </div>
         </div>
       )}
 
       {/* Notes Panel */}
       {activeTab === "notes" && (
-        <div id={isClass9 ? "c9-notes" : "c10-notes"} role="tabpanel">
-          <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-4 mb-5">
-            <div className="flex flex-col gap-1 min-w-0">
-              <label
-                htmlFor={`${classLevel}-notes-chapter`}
-                className={`text-sm font-bold ${isClass9 ? "text-[#5A534D]" : "text-white"}`}
-              >
-                Chapter
-              </label>
-              <select
-                id={`${classLevel}-notes-chapter`}
-                value={noteChapterFilter}
-                onChange={(e) => setNoteChapterFilter(e.target.value)}
-                className="w-full min-h-[44px] px-3 py-2 rounded-[14px] bg-white text-ink border border-[#E2DBD4] font-bold text-sm"
-              >
-                <option value="all">All Chapters</option>
-                {noteChapters.map((num) => (
-                  <option key={num} value={String(num)}>
-                    Chapter {num}
-                  </option>
-                ))}
-              </select>
-            </div>
+        <div
+          id={isClass9 ? "c9-notes" : "c10-notes"}
+          role="tabpanel"
+          className="transition-opacity duration-200"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-4 mb-5 items-end">
+            <ThemedSelect
+              id={`${classLevel}-notes-chapter`}
+              label="Chapter"
+              value={noteChapterFilter}
+              options={[
+                { value: "all", label: "All Chapters" },
+                ...noteChapters.map((num) => ({
+                  value: String(num),
+                  label: `Chapter ${num}`,
+                })),
+              ]}
+              onChange={setNoteChapterFilter}
+              labelClassName="text-sm font-bold text-[#5A534D]"
+              triggerClassName="!min-h-[44px] !text-sm border border-[#E2DBD4]"
+            />
 
-            <div className="flex flex-col gap-1 min-w-0">
+            <div className="flex flex-col gap-1.5 min-w-0">
               <label
                 htmlFor={`${classLevel}-notes-search`}
-                className={`text-sm font-bold ${isClass9 ? "text-[#5A534D]" : "text-white"}`}
+                className="text-sm font-bold text-[#5A534D]"
               >
                 Search notes
               </label>
@@ -308,7 +355,7 @@ export default function ResourceTabs({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredNotes.length === 0 ? (
-              <EmptyState message="Notes added in content/data.ts will appear right here." />
+              <EmptyState message="Notes coming soon." />
             ) : (
               filteredNotes.map((item, idx) => {
                 const local = isLocalFile(item.link);
@@ -316,7 +363,7 @@ export default function ResourceTabs({
                 return (
                   <article
                     key={`${item.title}-${idx}`}
-                    className="hover-card bg-white text-ink border border-[#E2DBD4] rounded-[24px] p-5 flex flex-col justify-between gap-4 min-w-0"
+                    className="hover-card bg-white text-ink border border-[#E2DBD4] rounded-[24px] p-5 flex flex-col justify-between gap-4 min-w-0 active:scale-[0.98]"
                   >
                     <div>
                       <span className="inline-block bg-card-grey text-ink text-xs font-bold px-2.5 py-1 rounded-full mb-2">
@@ -332,7 +379,7 @@ export default function ResourceTabs({
                         href={href}
                         target="_blank"
                         rel={local ? undefined : "noopener"}
-                        className="btn-primary !min-h-[42px] !py-2 !px-4 text-sm"
+                        className="btn-primary !min-h-[44px] !py-2 !px-4 text-sm"
                       >
                         View
                       </a>
@@ -340,7 +387,7 @@ export default function ResourceTabs({
                         <a
                           href={href}
                           download
-                          className="btn-secondary !min-h-[42px] !py-2 !px-4 text-sm"
+                          className="btn-secondary !min-h-[44px] !py-2 !px-4 text-sm"
                         >
                           Download
                         </a>
@@ -356,18 +403,24 @@ export default function ResourceTabs({
 
       {/* Papers Panel */}
       {activeTab === "papers" && (
-        <div id={isClass9 ? "c9-papers" : "c10-papers"} role="tabpanel">
+        <div
+          id={isClass9 ? "c9-papers" : "c10-papers"}
+          role="tabpanel"
+          className="transition-opacity duration-200"
+        >
+          <h3 className="text-2xl text-ink mb-3">Question Papers</h3>
+
           {isClass9 ? (
             <div className="bg-card-grey border-l-4 border-orange rounded-xl p-4 mb-5 text-sm text-ink">
               <strong>School &amp; Practice Papers:</strong> Class 9 has no board exam, so these are school or practice papers added by the teacher.
             </div>
           ) : (
-            <div className="bg-white/15 border border-white/30 rounded-[24px] p-5 mb-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="bg-card-grey border border-[#E2DBD4] rounded-[24px] p-5 mb-5 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h3 className="text-2xl text-white mb-1">
+                <h4 className="text-xl text-ink mb-1">
                   Class 10 Official Sample Papers (2026–27)
-                </h3>
-                <p className="text-sm text-white/90 m-0">
+                </h4>
+                <p className="text-sm text-[#5A534D] m-0">
                   Open official CBSE Academic sample question papers and marking schemes.
                 </p>
               </div>
@@ -377,27 +430,29 @@ export default function ResourceTabs({
                 rel="noopener"
                 className="btn-primary"
               >
-                Open CBSE Sample Papers
+                Sample Papers
               </a>
             </div>
           )}
 
           {paperYears.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="Filter papers by year">
+            <div
+              className="flex flex-wrap gap-2 mb-4"
+              role="group"
+              aria-label="Filter papers by year"
+            >
               <button
                 type="button"
                 onClick={() => setPaperYearFilter("all")}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-bold text-sm cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-1.5 rounded-full font-bold text-sm cursor-pointer ${
                   paperYearFilter === "all"
-                    ? isClass9
-                      ? "bg-teal text-white"
-                      : "bg-white text-ink"
-                    : isClass9
-                    ? "bg-card-grey text-ink"
-                    : "bg-white/15 text-white"
+                    ? "bg-teal text-white"
+                    : "bg-card-grey text-ink"
                 }`}
               >
-                {paperYearFilter === "all" && <span aria-hidden="true">&#10003;</span>}
+                {paperYearFilter === "all" && (
+                  <span aria-hidden="true">&#10003;</span>
+                )}
                 All Years
               </button>
               {paperYears.map((yr) => (
@@ -405,17 +460,15 @@ export default function ResourceTabs({
                   key={yr}
                   type="button"
                   onClick={() => setPaperYearFilter(yr)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-bold text-sm cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-1.5 rounded-full font-bold text-sm cursor-pointer ${
                     paperYearFilter === yr
-                      ? isClass9
-                        ? "bg-teal text-white"
-                        : "bg-white text-ink"
-                      : isClass9
-                      ? "bg-card-grey text-ink"
-                      : "bg-white/15 text-white"
+                      ? "bg-teal text-white"
+                      : "bg-card-grey text-ink"
                   }`}
                 >
-                  {paperYearFilter === yr && <span aria-hidden="true">&#10003;</span>}
+                  {paperYearFilter === yr && (
+                    <span aria-hidden="true">&#10003;</span>
+                  )}
                   {yr}
                 </button>
               ))}
@@ -425,7 +478,7 @@ export default function ResourceTabs({
           <div className="mb-5 max-w-md">
             <label
               htmlFor={`${classLevel}-papers-search`}
-              className={`block text-sm font-bold mb-1 ${isClass9 ? "text-[#5A534D]" : "text-white"}`}
+              className="block text-sm font-bold mb-1 text-[#5A534D]"
             >
               Search papers
             </label>
@@ -441,7 +494,10 @@ export default function ResourceTabs({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredPapers.length === 0 ? (
-              <EmptyState message="Question papers added in content/data.ts will appear right here." />
+              <EmptyState
+                title="Question papers coming soon"
+                message="First lesson coming soon, subscribe to catch it."
+              />
             ) : (
               filteredPapers.map((item, idx) => {
                 const local = isLocalFile(item.link);
@@ -449,7 +505,7 @@ export default function ResourceTabs({
                 return (
                   <article
                     key={`${item.title}-${idx}`}
-                    className="hover-card bg-white text-ink border border-[#E2DBD4] rounded-[24px] p-5 flex flex-col justify-between gap-4 min-w-0"
+                    className="hover-card bg-white text-ink border border-[#E2DBD4] rounded-[24px] p-5 flex flex-col justify-between gap-4 min-w-0 active:scale-[0.98]"
                   >
                     <div>
                       <span className="inline-block bg-card-grey text-ink text-xs font-bold px-2.5 py-1 rounded-full mb-2">
@@ -465,7 +521,7 @@ export default function ResourceTabs({
                         href={href}
                         target="_blank"
                         rel={local ? undefined : "noopener"}
-                        className="btn-primary !min-h-[42px] !py-2 !px-4 text-sm"
+                        className="btn-primary !min-h-[44px] !py-2 !px-4 text-sm"
                       >
                         View
                       </a>
@@ -473,7 +529,7 @@ export default function ResourceTabs({
                         <a
                           href={href}
                           download
-                          className="btn-secondary !min-h-[42px] !py-2 !px-4 text-sm"
+                          className="btn-secondary !min-h-[44px] !py-2 !px-4 text-sm"
                         >
                           Download
                         </a>

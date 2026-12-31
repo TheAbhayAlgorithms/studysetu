@@ -9,12 +9,15 @@
 export type ClassLevel = "IX" | "X";
 
 export interface Chapter {
+  id: string; // Stable ID e.g. "class9-ch01", "class10-ch04"
   class: ClassLevel;
   subject: "Mathematics";
   book: "Ganita Manjari Part I" | "Ganita Manjari Part II" | "Mathematics";
   number: number;
   title: string;
   pdfUrl: string;
+  notesUrl?: string; // Optional link to chapter notes
+  videoUrl?: string; // Optional link to chapter video
 }
 
 export interface Note {
@@ -77,6 +80,7 @@ export function withBasePath(path: string): string {
 export const chapters: Chapter[] = [
   // Ganita Manjari Part I (Chapters 1–8)
   {
+    id: "class9-ch01",
     class: "IX",
     subject: "Mathematics",
     book: "Ganita Manjari Part I",
@@ -85,6 +89,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh101.pdf",
   },
   {
+    id: "class9-ch02",
     class: "IX",
     subject: "Mathematics",
     book: "Ganita Manjari Part I",
@@ -93,6 +98,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh102.pdf",
   },
   {
+    id: "class9-ch03",
     class: "IX",
     subject: "Mathematics",
     book: "Ganita Manjari Part I",
@@ -101,6 +107,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh103.pdf",
   },
   {
+    id: "class9-ch04",
     class: "IX",
     subject: "Mathematics",
     book: "Ganita Manjari Part I",
@@ -109,6 +116,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh104.pdf",
   },
   {
+    id: "class9-ch05",
     class: "IX",
     subject: "Mathematics",
     book: "Ganita Manjari Part I",
@@ -117,6 +125,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh105.pdf",
   },
   {
+    id: "class9-ch06",
     class: "IX",
     subject: "Mathematics",
     book: "Ganita Manjari Part I",
@@ -125,6 +134,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh106.pdf",
   },
   {
+    id: "class9-ch07",
     class: "IX",
     subject: "Mathematics",
     book: "Ganita Manjari Part I",
@@ -133,6 +143,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh107.pdf",
   },
   {
+    id: "class9-ch08",
     class: "IX",
     subject: "Mathematics",
     book: "Ganita Manjari Part I",
@@ -142,6 +153,7 @@ export const chapters: Chapter[] = [
   },
   // Ganita Manjari Part II (Chapters 9–14)
   {
+    id: "class9-ch09",
     class: "IX",
     subject: "Mathematics",
     book: "Ganita Manjari Part II",
@@ -150,6 +162,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh201.pdf",
   },
   {
+    id: "class9-ch10",
     class: "IX",
     subject: "Mathematics",
     book: "Ganita Manjari Part II",
@@ -158,6 +171,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh202.pdf",
   },
   {
+    id: "class9-ch11",
     class: "IX",
     subject: "Mathematics",
     book: "Ganita Manjari Part II",
@@ -166,6 +180,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh203.pdf",
   },
   {
+    id: "class9-ch12",
     class: "IX",
     subject: "Mathematics",
     book: "Ganita Manjari Part II",
@@ -174,6 +189,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh204.pdf",
   },
   {
+    id: "class9-ch13",
     class: "IX",
     subject: "Mathematics",
     book: "Ganita Manjari Part II",
@@ -182,6 +198,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/iemh205.pdf",
   },
   {
+    id: "class9-ch14",
     class: "IX",
     subject: "Mathematics",
     book: "Ganita Manjari Part II",
@@ -191,6 +208,7 @@ export const chapters: Chapter[] = [
   },
   // Class 10 Mathematics (Chapters 1–14)
   {
+    id: "class10-ch01",
     class: "X",
     subject: "Mathematics",
     book: "Mathematics",
@@ -199,6 +217,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh101.pdf",
   },
   {
+    id: "class10-ch02",
     class: "X",
     subject: "Mathematics",
     book: "Mathematics",
@@ -207,6 +226,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh102.pdf",
   },
   {
+    id: "class10-ch03",
     class: "X",
     subject: "Mathematics",
     book: "Mathematics",
@@ -215,6 +235,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh103.pdf",
   },
   {
+    id: "class10-ch04",
     class: "X",
     subject: "Mathematics",
     book: "Mathematics",
@@ -223,6 +244,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh104.pdf",
   },
   {
+    id: "class10-ch05",
     class: "X",
     subject: "Mathematics",
     book: "Mathematics",
@@ -231,6 +253,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh105.pdf",
   },
   {
+    id: "class10-ch06",
     class: "X",
     subject: "Mathematics",
     book: "Mathematics",
@@ -239,6 +262,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh106.pdf",
   },
   {
+    id: "class10-ch07",
     class: "X",
     subject: "Mathematics",
     book: "Mathematics",
@@ -247,6 +271,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh107.pdf",
   },
   {
+    id: "class10-ch08",
     class: "X",
     subject: "Mathematics",
     book: "Mathematics",
@@ -255,6 +280,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh108.pdf",
   },
   {
+    id: "class10-ch09",
     class: "X",
     subject: "Mathematics",
     book: "Mathematics",
@@ -263,6 +289,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh109.pdf",
   },
   {
+    id: "class10-ch10",
     class: "X",
     subject: "Mathematics",
     book: "Mathematics",
@@ -271,6 +298,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh110.pdf",
   },
   {
+    id: "class10-ch11",
     class: "X",
     subject: "Mathematics",
     book: "Mathematics",
@@ -279,6 +307,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh111.pdf",
   },
   {
+    id: "class10-ch12",
     class: "X",
     subject: "Mathematics",
     book: "Mathematics",
@@ -287,6 +316,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh112.pdf",
   },
   {
+    id: "class10-ch13",
     class: "X",
     subject: "Mathematics",
     book: "Mathematics",
@@ -295,6 +325,7 @@ export const chapters: Chapter[] = [
     pdfUrl: "https://ncert.nic.in/textbook/pdf/jemh113.pdf",
   },
   {
+    id: "class10-ch14",
     class: "X",
     subject: "Mathematics",
     book: "Mathematics",

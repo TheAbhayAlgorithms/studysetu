@@ -25,7 +25,29 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   overflow-x: clip;
-  transition: background-color 200ms ease-out, color 200ms ease-out;
+}
+
+/* Normal smooth transition when toggling between Day & Night mode */
+html.theme-transition,
+html.theme-transition body,
+html.theme-transition header,
+html.theme-transition .bg-cream,
+html.theme-transition .bg-card-grey,
+html.theme-transition .bg-white,
+html.theme-transition h1,
+html.theme-transition h2,
+html.theme-transition h3,
+html.theme-transition h4,
+html.theme-transition p,
+html.theme-transition a,
+html.theme-transition span,
+html.theme-transition input,
+html.theme-transition button {
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out,
+    border-color 200ms ease-out,
+    filter 200ms ease-out !important;
 }
 
 /* ==========================================================================
@@ -65,11 +87,6 @@ html.dark h2,
 html.dark h3,
 html.dark h4 {
   color: #F5EFEA;
-}
-
-html.dark #class-10 [role="tab"][aria-selected="true"] {
-  background-color: #FBF7F4;
-  color: #25211E;
 }
 
 html.dark .bg-orange,
@@ -149,7 +166,7 @@ h4 {
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
+  transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 2px), 0);
   background-color: #FFA71A;
 }
 
@@ -211,7 +228,7 @@ h4 {
 }
 
 .btn-secondary:hover {
-  transform: translateY(-2px);
+  transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 2px), 0);
   background-color: var(--color-teal);
   color: #FFFFFF;
 }
@@ -285,6 +302,56 @@ h4 {
   }
 }
 
+/* Origin-aware menu animations */
+.menu-origin-top {
+  transform-origin: top center;
+  animation: menuOriginTop 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.menu-origin-top-right {
+  transform-origin: top right;
+  animation: menuOriginTop 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.menu-origin-bottom {
+  transform-origin: bottom center;
+  animation: menuOriginBottom 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes menuOriginTop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes menuOriginBottom {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Section gentle fade-up on scroll */
+.fade-up-section {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 280ms ease-out, transform 280ms ease-out;
+}
+
+.fade-up-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* Bento fade & rise */
 .bento-reveal {
   opacity: 0;
@@ -306,12 +373,16 @@ h4 {
   .stroke-draw-loop,
   .spark-twinkle,
   .btn-highlight,
-  .btn-highlight::after {
+  .btn-highlight::after,
+  .menu-origin-top,
+  .menu-origin-top-right,
+  .menu-origin-bottom {
     animation: none !important;
     stroke-dashoffset: 0 !important;
   }
 
-  .bento-reveal {
+  .bento-reveal,
+  .fade-up-section {
     opacity: 1;
     transform: none;
     transition: none;
