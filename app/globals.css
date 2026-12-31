@@ -39,36 +39,79 @@ html.dark {
   color-scheme: dark;
 }
 
+html.dark body,
+html.dark .bg-cream {
+  background-color: #171514;
+  color: #F5EFEA;
+}
+
+html.dark header {
+  background-color: rgba(23, 21, 20, 0.92);
+  border-color: #3A3531;
+}
+
+html.dark .bg-card-grey {
+  background-color: #24211F;
+}
+
 html.dark .bg-white {
   background-color: #24211F;
   color: #F5EFEA;
 }
 
-html.dark .text-ink {
+html.dark .text-ink,
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4 {
   color: #F5EFEA;
 }
 
+html.dark #class-10 [role="tab"][aria-selected="true"] {
+  background-color: #FBF7F4;
+  color: #25211E;
+}
+
 html.dark .bg-orange,
+html.dark .bg-orange *,
 html.dark .btn-primary,
 html.dark .btn-primary * {
-  color: #25211E;
+  color: #25211E !important;
+}
+
+html.dark .btn-secondary {
+  color: #5BC4B8;
+  border-color: #5BC4B8;
+}
+
+html.dark .btn-secondary:hover {
+  background-color: #2B7E76;
+  border-color: #2B7E76;
+  color: #FFFFFF;
 }
 
 html.dark .text-\[\#5A534D\] {
-  color: #C2B9B0;
+  color: #BFB6AE;
+}
+
+html.dark .text-deep-teal {
+  color: #5BC4B8;
 }
 
 html.dark .border-\[\#E2DBD4\] {
-  border-color: #38332F;
+  border-color: #3A3531;
 }
 
-html.dark header {
-  background-color: rgba(23, 21, 20, 0.92);
+html.dark .hover\:bg-\[\#E4DFDA\]:hover {
+  background-color: #322E2B;
 }
 
-html.dark #class-10 .bg-white {
-  background-color: #FBF7F4;
-  color: #25211E;
+html.dark input::placeholder {
+  color: #9C938B;
+}
+
+html.dark .hero-student-svg {
+  filter: drop-shadow(0 0 2px rgba(251, 247, 244, 0.35));
 }
 
 h1,

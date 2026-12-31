@@ -9,17 +9,26 @@ import VideosSection from "@/components/VideosSection";
 import {
   cbseAcademicUrl,
   cbseSamplePapers2026,
+  channelUrl,
   chapters,
   links as ownerLinks,
   notes,
   officialBookPage,
-  officialClass10BookPage,
   papers,
   videos,
   type Link as LinkItem,
 } from "@/content/data";
 
+function isValidUrl(url: string): boolean {
+  return Boolean(url && url.trim() !== "" && !(url.startsWith("[") && url.endsWith("]")));
+}
+
 export default function HomePage() {
+<<<<<<< HEAD
+=======
+  const hasChannel = isValidUrl(channelUrl);
+
+>>>>>>> de74c42e4e1eff1c5ed6f8d16aa6312f680b974e
   const builtInLinks: LinkItem[] = [
     {
       title: "NCERT Textbooks (Class IX Maths)",
@@ -28,12 +37,15 @@ export default function HomePage() {
       category: "Official NCERT",
     },
     {
+<<<<<<< HEAD
       title: "NCERT Textbooks (Class X Maths)",
       description: "Official NCERT textbook portal for Class X Mathematics.",
       url: officialClass10BookPage,
       category: "Official NCERT",
     },
     {
+=======
+>>>>>>> de74c42e4e1eff1c5ed6f8d16aa6312f680b974e
       title: "CBSE Academic",
       description: "Official CBSE curriculum, circulars, and academic resources.",
       url: cbseAcademicUrl,
@@ -46,6 +58,15 @@ export default function HomePage() {
       category: "Official CBSE",
     },
   ];
+
+  if (hasChannel) {
+    builtInLinks.push({
+      title: "Study Setu YouTube Channel",
+      description: "Watch video lessons and chapter explanations.",
+      url: channelUrl,
+      category: "YouTube",
+    });
+  }
 
   const allLinks = [...builtInLinks, ...ownerLinks];
 
