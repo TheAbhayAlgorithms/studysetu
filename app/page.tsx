@@ -11,7 +11,6 @@ import { ProgressProvider } from "@/components/ProgressContext";
 import ScrollReveal from "@/components/ScrollReveal";
 import VideosSection from "@/components/VideosSection";
 import {
-  cbseAcademicUrl,
   cbseSamplePapers2026,
   chapters,
   links as ownerLinks,
@@ -36,12 +35,6 @@ export default function HomePage() {
       description: "Official NCERT textbook portal for Class X Mathematics.",
       url: officialClass10BookPage,
       category: "Official NCERT",
-    },
-    {
-      title: "CBSE Academic",
-      description: "Official CBSE curriculum, circulars, and academic resources.",
-      url: cbseAcademicUrl,
-      category: "Official CBSE",
     },
     {
       title: "CBSE Class 10 Sample Papers (2026–27)",
